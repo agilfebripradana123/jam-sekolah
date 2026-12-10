@@ -102,7 +102,6 @@
                 android:focusable="true"
                 android:clickable="true"
                 android:focusableInTouchMode="true"
-                android:focusableInTouchMode="false"
                 android:paddingHorizontal="20dp"
                 android:text="PENGATURAN"
                 android:textColor="@color/text_primary"
