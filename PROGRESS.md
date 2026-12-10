@@ -45,6 +45,10 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - `app/src/main/res/layout/activity_main.xml`
 - `app/src/main/java/com/diengcyber/jamsekolah/ui/adapter/JadwalDetailAdapter.kt`
 - `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt` (stub navigasi)
+
+### Penyesuaian Home Launcher (HP/Tablet & Smart TV):
+- `app/src/main/AndroidManifest.xml`: `MainActivity` ditambahkan `android:launchMode="singleTask"` serta kategori `HOME` dan `DEFAULT` pada intent-filter utama.
+- `app/src/main/res/layout/activity_settings.xml` & `SettingsActivity.kt`: ditambahkan tombol `btnGantiLauncher` (`Settings.ACTION_HOME_SETTINGS`).
 - `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt`
 - `app/src/main/AndroidManifest.xml` (pendaftaran `SettingsActivity`)
 - [x] **Tahap 6:** Halaman Pengaturan (Upload jadwal CSV, export template CSV, ganti gambar background & opacity, atur suara bel per sesi + tombol tes bel, edit nama/logo sekolah & running text)

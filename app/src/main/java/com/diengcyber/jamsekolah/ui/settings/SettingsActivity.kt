@@ -1,6 +1,8 @@
 package com.diengcyber.jamsekolah.ui.settings
 
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.Toast
@@ -213,6 +215,9 @@ class SettingsActivity : AppCompatActivity() {
         }
         binding.btnExportTemplate.setOnClickListener {
             exportTemplateLauncher.launch("template_jadwal.csv")
+        }
+        binding.btnGantiLauncher.setOnClickListener {
+            startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
         }
     }
 
