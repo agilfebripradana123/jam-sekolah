@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.Material3.Dark.NoActionBar" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/accent_amber</item>
+        <item name="colorAccent">@color/accent_amber</item>
+        <item name="android:windowBackground">@color/bg_overlay_base</item>
+    </style>
+</resources>

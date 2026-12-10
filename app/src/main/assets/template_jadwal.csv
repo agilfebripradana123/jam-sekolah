@@ -1,0 +1,68 @@
+hari,jam_mulai,jam_selesai,keterangan,kelas,mapel,guru
+Senin,07:00,07:45,Upacara Bendera,-,-,-
+Senin,07:45,08:30,Jam Ke-1,X RPL 1,Pemrograman Dasar,Budi Santoso
+Senin,07:45,08:30,Jam Ke-1,XI TKJ 1,Administrasi Sistem Jaringan,Siti Aminah
+Senin,07:45,08:30,Jam Ke-1,XII RPL 1,Pemrograman Web,Ahmad Fauzi
+Senin,08:30,09:15,Jam Ke-2,X RPL 1,Pemrograman Dasar,Budi Santoso
+Senin,08:30,09:15,Jam Ke-2,XI TKJ 1,Teknologi Layanan Jaringan,Dewi Lestari
+Senin,08:30,09:15,Jam Ke-2,XII RPL 1,Basis Data,Rina Kartika
+Senin,09:15,09:30,Istirahat,-,-,-
+Senin,09:30,10:15,Jam Ke-3,X RPL 1,Sistem Komputer,Hendra Wijaya
+Senin,09:30,10:15,Jam Ke-3,XI TKJ 1,Keamanan Jaringan,Andi Pratama
+Senin,09:30,10:15,Jam Ke-3,XII RPL 1,Pemrograman Berorientasi Objek,Ahmad Fauzi
+Senin,10:15,11:00,Jam Ke-4,X RPL 1,Matematika,Ratna Sari
+Senin,10:15,11:00,Jam Ke-4,XI TKJ 1,Bahasa Inggris,Eko Prasetyo
+Senin,10:15,11:00,Jam Ke-4,XII RPL 1,Produk Kreatif dan Kewirausahaan,Nurul Hidayah
+Selasa,07:00,07:45,Jam Ke-1,X RPL 1,Desain Grafis,Rizky Ramadhan
+Selasa,07:00,07:45,Jam Ke-1,XI TKJ 1,Administrasi Infrastruktur Jaringan,Siti Aminah
+Selasa,07:00,07:45,Jam Ke-1,XII RPL 1,Pemrograman Perangkat Bergerak,Budi Santoso
+Selasa,07:45,08:30,Jam Ke-2,X RPL 1,Desain Grafis,Rizky Ramadhan
+Selasa,07:45,08:30,Jam Ke-2,XI TKJ 1,Administrasi Infrastruktur Jaringan,Siti Aminah
+Selasa,07:45,08:30,Jam Ke-2,XII RPL 1,Pemrograman Perangkat Bergerak,Budi Santoso
+Selasa,08:30,09:15,Jam Ke-3,X RPL 1,Bahasa Indonesia,Lina Marlina
+Selasa,08:30,09:15,Jam Ke-3,XI TKJ 1,Matematika,Ratna Sari
+Selasa,08:30,09:15,Jam Ke-3,XII RPL 1,Bahasa Inggris,Eko Prasetyo
+Selasa,09:15,09:30,Istirahat,-,-,-
+Selasa,09:30,10:15,Jam Ke-4,X RPL 1,Pendidikan Pancasila,Agus Salim
+Selasa,09:30,10:15,Jam Ke-4,XI TKJ 1,Bahasa Indonesia,Lina Marlina
+Selasa,09:30,10:15,Jam Ke-4,XII RPL 1,Matematika,Ratna Sari
+Rabu,07:00,07:45,Jam Ke-1,X RPL 1,Informatika,Hendra Wijaya
+Rabu,07:00,07:45,Jam Ke-1,XI TKJ 1,Pemrograman Dasar,Budi Santoso
+Rabu,07:00,07:45,Jam Ke-1,XII RPL 1,Basis Data,Rina Kartika
+Rabu,07:45,08:30,Jam Ke-2,X RPL 1,Informatika,Hendra Wijaya
+Rabu,07:45,08:30,Jam Ke-2,XI TKJ 1,Pemrograman Dasar,Budi Santoso
+Rabu,07:45,08:30,Jam Ke-2,XII RPL 1,Basis Data,Rina Kartika
+Rabu,08:30,09:15,Jam Ke-3,X RPL 1,Bahasa Inggris,Eko Prasetyo
+Rabu,08:30,09:15,Jam Ke-3,XI TKJ 1,Pendidikan Agama,Ustadz Mansur
+Rabu,08:30,09:15,Jam Ke-3,XII RPL 1,Pemrograman Web,Ahmad Fauzi
+Rabu,09:15,09:30,Istirahat,-,-,-
+Rabu,09:30,10:15,Jam Ke-4,X RPL 1,Sejarah Indonesia,Dian Puspita
+Rabu,09:30,10:15,Jam Ke-4,XI TKJ 1,Bahasa Inggris,Eko Prasetyo
+Rabu,09:30,10:15,Jam Ke-4,XII RPL 1,Pemrograman Web,Ahmad Fauzi
+Kamis,07:00,07:45,Jam Ke-1,X RPL 1,Basis Data,Rina Kartika
+Kamis,07:00,07:45,Jam Ke-1,XI TKJ 1,Teknologi Jaringan Berbasis Luas,Dewi Lestari
+Kamis,07:00,07:45,Jam Ke-1,XII RPL 1,Pemrograman Berorientasi Objek,Ahmad Fauzi
+Kamis,07:45,08:30,Jam Ke-2,X RPL 1,Basis Data,Rina Kartika
+Kamis,07:45,08:30,Jam Ke-2,XI TKJ 1,Teknologi Jaringan Berbasis Luas,Dewi Lestari
+Kamis,07:45,08:30,Jam Ke-2,XII RPL 1,Pemrograman Berorientasi Objek,Ahmad Fauzi
+Kamis,08:30,09:15,Jam Ke-3,X RPL 1,Pendidikan Agama,Ustadz Mansur
+Kamis,08:30,09:15,Jam Ke-3,XI TKJ 1,Produk Kreatif dan Kewirausahaan,Nurul Hidayah
+Kamis,08:30,09:15,Jam Ke-3,XII RPL 1,Bahasa Indonesia,Lina Marlina
+Kamis,09:15,09:30,Istirahat,-,-,-
+Kamis,09:30,10:15,Jam Ke-4,X RPL 1,Seni Budaya,Yuni Astuti
+Kamis,09:30,10:15,Jam Ke-4,XI TKJ 1,Keamanan Jaringan,Andi Pratama
+Kamis,09:30,10:15,Jam Ke-4,XII RPL 1,Pendidikan Pancasila,Agus Salim
+Jumat,07:00,07:30,Pembiasaan Pagi,-,-,-
+Jumat,07:30,08:15,Jam Ke-1,X RPL 1,Olahraga,Bambang Supriadi
+Jumat,07:30,08:15,Jam Ke-1,XI TKJ 1,Olahraga,Bambang Supriadi
+Jumat,07:30,08:15,Jam Ke-1,XII RPL 1,Pemrograman Perangkat Bergerak,Budi Santoso
+Jumat,08:15,09:00,Jam Ke-2,X RPL 1,Matematika,Ratna Sari
+Jumat,08:15,09:00,Jam Ke-2,XI TKJ 1,Administrasi Sistem Jaringan,Siti Aminah
+Jumat,08:15,09:00,Jam Ke-2,XII RPL 1,Pemrograman Perangkat Bergerak,Budi Santoso
+Jumat,09:00,09:15,Istirahat,-,-,-
+Jumat,09:15,10:00,Jam Ke-3,X RPL 1,Bahasa Indonesia,Lina Marlina
+Jumat,09:15,10:00,Jam Ke-3,XI TKJ 1,Bahasa Inggris,Eko Prasetyo
+Jumat,09:15,10:00,Jam Ke-3,XII RPL 1,Produk Kreatif dan Kewirausahaan,Nurul Hidayah
+Jumat,10:00,10:45,Jam Ke-4,X RPL 1,Pemrograman Dasar,Budi Santoso
+Jumat,10:00,10:45,Jam Ke-4,XI TKJ 1,Teknologi Layanan Jaringan,Dewi Lestari
+Jumat,10:00,10:45,Jam Ke-4,XII RPL 1,Bahasa Inggris,Eko Prasetyo

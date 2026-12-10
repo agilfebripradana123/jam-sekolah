@@ -1,0 +1,56 @@
+# PROGRESS.md — Status Pengembangan Jam Sekolah
+
+Status Saat Ini: **[Tahap 6: Implementasi Halaman Pengaturan Lengkap]**
+
+## Checklist Pengembangan Bertahap
+
+- [x] **Tahap 1:** Pembuatan struktur dokumentasi patokan (`AGENTS.md`, `PROGRESS.md`, `docs/PRD.md`, `docs/DESAIN.md`, `docs/DATABASE_SCHEMA.md`, `docs/TECH_STACK.md`, dan `app/src/main/assets/template_jadwal.csv`)
+- [x] **Tahap 2:** Setup Gradle dependencies (`docs/TECH_STACK.md`) & konfigurasi `AndroidManifest.xml` Smart TV (Landscape, Leanback banner/launcher)
+- [x] **Tahap 3:** Layer Database Room (`JampelEntity`, `JampelDetailEntity`, `JampelDao`, `AppDatabase`)
+
+### File yang Dibuat pada Tahap 2:
+- `gradle/libs.versions.toml`, `build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `app/build.gradle.kts`
+- `app/src/main/AndroidManifest.xml`, `app/src/main/res/values/styles.xml`, `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/entity/JampelEntity.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/entity/JampelDetailEntity.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/model/JampelWithDetails.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/dao/JampelDao.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/AppDatabase.kt`
+- [x] **Tahap 4:** Parser CSV Import/Export Jadwal & manajemen file internal (gambar background & audio bel)
+- [x] **Tahap 4:** Mesin waktu real-time & pemutar audio bel otomatis (`BellAudioPlayer`, `TimeHelper`, `ScheduleEngine`)
+
+### File yang Dibuat pada Tahap 4:
+- `app/src/main/java/com/diengcyber/jamsekolah/service/BellAudioPlayer.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/utils/TimeHelper.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/service/ScheduleEngine.kt`
+
+Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu fallback ke nada dua-tone `AudioTrack`. `ScheduleEngine` memakai `StateFlow`, evaluasi tiap detik, anti-double trigger, toleransi detik `00..02`, dan banner bel 12 detik.
+
+### File yang Dibuat/Diubah pada Tahap 3 (Parser CSV & File Manager):
+- `app/src/main/java/com/diengcyber/jamsekolah/data/prefs/SettingsManager.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/utils/InternalStorageHelper.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/data/parser/CsvScheduleParser.kt` (mendukung delimiter `,` dan `;` serta grouping parent-child)
+- `app/src/main/java/com/diengcyber/jamsekolah/data/db/dao/JampelDao.kt` (ditambah `countJampel()`)
+- `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt` (integrasi `seedFromAssetsIfEmpty`)
+- [ ] **Tahap 5:** Mesin waktu real-time & pemutar audio bel otomatis (`BellScheduler`)
+- [x] **Tahap 5:** UI Layar Utama Smart TV (Jam digital besar, countdown sesi, tabel jadwal aktif dengan auto-scroll, custom background + dark overlay, running text, banner pop-up pergantian jam)
+
+### File yang Dibuat/Diubah pada Tahap 5 (UI Layar Utama Smart TV):
+- `app/src/main/res/values/colors.xml`
+- `app/src/main/res/values/styles.xml`
+- `app/src/main/res/drawable/bg_tv_card.xml`
+- `app/src/main/res/drawable/selector_tv_button.xml`
+- `app/src/main/res/drawable/ic_school_default.xml`
+- `app/src/main/res/layout/item_jadwal_detail.xml`
+- `app/src/main/res/layout/activity_main.xml`
+- `app/src/main/java/com/diengcyber/jamsekolah/ui/adapter/JadwalDetailAdapter.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt` (stub navigasi)
+- `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt`
+- `app/src/main/AndroidManifest.xml` (pendaftaran `SettingsActivity`)
+- [x] **Tahap 6:** Halaman Pengaturan (Upload jadwal CSV, export template CSV, ganti gambar background & opacity, atur suara bel per sesi + tombol tes bel, edit nama/logo sekolah & running text)
+
+### File yang Dibuat/Diubah pada Tahap 6 (Halaman Pengaturan):
+- `app/src/main/res/layout/item_sesi_bel.xml`
+- `app/src/main/res/layout/activity_settings.xml`
+- `app/src/main/java/com/diengcyber/jamsekolah/ui/adapter/SesiBelAdapter.kt`
+- `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt`

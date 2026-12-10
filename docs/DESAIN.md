@@ -1,0 +1,29 @@
+# DESAIN.md — Panduan Desain UI/UX Smart TV (10-Foot UI)
+
+## 1. Prinsip Tata Letak TV
+- **Orientasi Wajib:** `landscape` (rasio 16:9).
+- **Safe Margin (Overscan Protection):** Berikan margin tepi layar sebesar `24dp` hingga `32dp` pada seluruh sisi agar konten tidak terpotong oleh bezel TV.
+- **Navigasi Remote (D-Pad):** Semua elemen interaktif wajib memiliki `focusable="true"` dan state visual sorotan yang jelas saat mendapat fokus.
+
+## 2. Skema Warna (*Dark Glassmorphism* Kontras Tinggi)
+Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dari jarak 3–5 meter:
+- **Overlay Background:** `#CC0F172A` (dapat disesuaikan opacity-nya)
+- **Card / Panel:** `#B31E293B` dengan border `#33FFFFFF`
+- **Aksen Utama (Jam & Sorotan Remote):** `#FACC15` (Amber / Kuning Emas)
+- **Aksen Sekunder:** `#38BDF8` (Sky Blue)
+- **Teks Utama:** `#F8FAFC` (Slate 50)
+- **Teks Sekunder:** `#94A3B8` (Slate 400)
+
+## 3. Tipografi TV
+- **Jam Utama:** `68sp`, Bold, Monospace (`HH:mm:ss`).
+- **Judul Sesi:** `28sp`, Bold.
+- **Nama Sekolah:** `22sp`, Bold.
+- **Tabel Jadwal:** `18sp` – `20sp` (header dan isi tabel).
+- **Running Text:** `18sp`.
+
+## 4. Proporsi Layar
+- **Top Bar (Header):** `12%` tinggi layar.
+- **Main Content:** `80%` tinggi layar, dibagi menjadi:
+  - **Panel Kiri (Jam & Countdown):** `35%` lebar konten.
+  - **Panel Kanan (Tabel Jadwal Aktif):** `65%` lebar konten.
+- **Bottom Bar (Running Text):** `8%` tinggi layar.

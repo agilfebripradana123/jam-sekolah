@@ -1,0 +1,184 @@
+package com.diengcyber.jamsekolah
+
+import android.content.Intent
+import android.os.Bundle
+import android.view.View
+import android.view.WindowManager
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.LinearLayoutManager
+import coil.load
+import com.diengcyber.jamsekolah.data.db.AppDatabase
+import com.diengcyber.jamsekolah.data.parser.CsvScheduleParser
+import com.diengcyber.jamsekolah.data.prefs.SettingsManager
+import com.diengcyber.jamsekolah.databinding.ActivityMainBinding
+import com.diengcyber.jamsekolah.service.BellAudioPlayer
+import com.diengcyber.jamsekolah.service.ScheduleEngine
+import com.diengcyber.jamsekolah.service.ScheduleUiState
+import com.diengcyber.jamsekolah.ui.adapter.JadwalDetailAdapter
+import com.diengcyber.jamsekolah.ui.settings.SettingsActivity
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import java.io.File
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var settingsManager: SettingsManager
+    private lateinit var scheduleEngine: ScheduleEngine
+    private val bellAudioPlayer = BellAudioPlayer()
+    private val jadwalAdapter = JadwalDetailAdapter()
+    private var autoScrollJob: Job? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        enableImmersiveFullscreen()
+
+        settingsManager = SettingsManager(this)
+        val dao = AppDatabase.getInstance(this).jampelDao()
+        scheduleEngine = ScheduleEngine(dao, bellAudioPlayer)
+
+        binding.rvJadwalDetail.apply {
+            layoutManager = LinearLayoutManager(this@MainActivity)
+            adapter = jadwalAdapter
+        }
+
+        binding.btnPengaturan.setOnClickListener {
+            startActivity(Intent(this, SettingsActivity::class.java))
+        }
+        binding.btnPengaturan.requestFocus()
+
+        lifecycleScope.launch(Dispatchers.IO) {
+            CsvScheduleParser.seedFromAssetsIfEmpty(this@MainActivity, dao)
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                scheduleEngine.start(this)
+                scheduleEngine.uiState.collect { state ->
+                    renderUiState(state)
+                }
+            }
+        }
+
+        startAutoScroll()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        enableImmersiveFullscreen()
+        loadSettings()
+    }
+
+    override fun onDestroy() {
+        autoScrollJob?.cancel()
+        scheduleEngine.stop()
+        super.onDestroy()
+    }
+
+    private fun enableImmersiveFullscreen() {
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowInsetsControllerCompat(window, binding.root).apply {
+            hide(WindowInsetsCompat.Type.systemBars())
+            systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+        }
+    }
+
+    private fun loadSettings() {
+        binding.tvNamaSekolah.text = settingsManager.namaSekolah
+        binding.tvAlamatSekolah.text = settingsManager.alamatSekolah
+        binding.tvRunningText.text = settingsManager.runningText
+        binding.tvRunningText.isSelected = true
+        binding.viewBackgroundOverlay.alpha = settingsManager.overlayOpacity / 100f
+
+        val logoPath = settingsManager.logoUri
+        if (!logoPath.isNullOrBlank() && File(logoPath).exists()) {
+            binding.ivLogoSekolah.load(File(logoPath)) {
+                error(R.drawable.ic_school_default)
+            }
+        } else {
+            binding.ivLogoSekolah.setImageResource(R.drawable.ic_school_default)
+        }
+
+        val bgPath = settingsManager.backgroundUri
+        if (!bgPath.isNullOrBlank() && File(bgPath).exists()) {
+            binding.ivBackground.load(File(bgPath))
+        } else {
+            binding.ivBackground.setImageDrawable(null)
+        }
+    }
+
+    private fun renderUiState(state: ScheduleUiState) {
+        binding.tvTanggal.text = state.tanggalLengkap
+        binding.tvJamDigital.text = state.jamDigital
+        binding.tvStatusSesi.text = state.statusKeterangan
+        binding.tvCountdown.text = "Sisa Waktu: ${state.sisaWaktuFormatted}"
+
+        val next = state.sesiBerikutnya
+        binding.tvSesiBerikutnya.text = if (next != null) {
+            "${next.keterangan} (${next.jamMulai} - ${next.jamSelesai})"
+        } else {
+            "Tidak ada sesi lagi hari ini"
+        }
+
+        val active = state.sesiAktif
+        if (active != null && active.details.isNotEmpty()) {
+            binding.layoutHeaderTabel.visibility = View.VISIBLE
+            binding.rvJadwalDetail.visibility = View.VISIBLE
+            binding.layoutInfoKhusus.visibility = View.GONE
+            jadwalAdapter.submitList(active.details)
+        } else {
+            binding.layoutHeaderTabel.visibility = View.GONE
+            binding.rvJadwalDetail.visibility = View.GONE
+            binding.layoutInfoKhusus.visibility = View.VISIBLE
+
+            if (active != null) {
+                binding.tvJudulInfoKhusus.text = active.jampel.keterangan
+                binding.tvJamInfoKhusus.text = "${active.jampel.jamMulai} - ${active.jampel.jamSelesai}"
+            } else {
+                binding.tvJudulInfoKhusus.text = state.statusKeterangan
+                binding.tvJamInfoKhusus.text = state.tanggalLengkap
+            }
+        }
+
+        val banner = state.bannerBelAktif
+        if (banner != null) {
+            binding.layoutBannerBel.visibility = View.VISIBLE
+            binding.tvBannerSesi.text = banner.keterangan
+            binding.tvBannerJam.text = "${banner.jamMulai} - ${banner.jamSelesai}"
+        } else {
+            binding.layoutBannerBel.visibility = View.GONE
+        }
+    }
+
+    private fun startAutoScroll() {
+        autoScrollJob?.cancel()
+        autoScrollJob = lifecycleScope.launch {
+            while (isActive) {
+                delay(4000L)
+                val rv = binding.rvJadwalDetail
+                if (rv.visibility == View.VISIBLE && jadwalAdapter.itemCount > 0) {
+                    if (rv.canScrollVertically(1)) {
+                        rv.smoothScrollBy(0, 120)
+                    } else {
+                        rv.smoothScrollToPosition(0)
+                    }
+                }
+            }
+        }
+    }
+}
