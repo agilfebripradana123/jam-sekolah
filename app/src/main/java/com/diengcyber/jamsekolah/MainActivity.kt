@@ -38,6 +38,7 @@ class MainActivity : AppCompatActivity() {
     private val bellAudioPlayer = BellAudioPlayer()
     private val jadwalAdapter = JadwalDetailAdapter()
     private var autoScrollJob: Job? = null
+    private var testBannerJob: Job? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -54,6 +55,28 @@ class MainActivity : AppCompatActivity() {
         binding.rvJadwalDetail.apply {
             layoutManager = LinearLayoutManager(this@MainActivity)
             adapter = jadwalAdapter
+        }
+
+        binding.btnTestBel.setOnClickListener {
+            bellAudioPlayer.testBell(null)
+            testBannerJob?.cancel()
+            testBannerJob = lifecycleScope.launch {
+                binding.layoutBannerBel.visibility = View.VISIBLE
+                binding.layoutBannerBel.bringToFront()
+                binding.layoutBannerBel.alpha = 0f
+                binding.layoutBannerBel.scaleX = 0.94f
+                binding.layoutBannerBel.scaleY = 0.94f
+                binding.layoutBannerBel.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(250L)
+                    .start()
+                binding.tvBannerSesi.text = "TES POP-UP & BEL"
+                binding.tvBannerJam.text = "Simulasi Notifikasi Bel"
+                delay(4000L)
+                binding.layoutBannerBel.visibility = View.GONE
+            }
         }
 
         binding.btnPengaturan.setOnClickListener {
@@ -87,6 +110,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         autoScrollJob?.cancel()
+        testBannerJob?.cancel()
         scheduleEngine.stop()
         super.onDestroy()
     }
