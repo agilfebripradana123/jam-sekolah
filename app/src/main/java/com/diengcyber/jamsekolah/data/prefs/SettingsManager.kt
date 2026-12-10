@@ -28,8 +28,8 @@ class SettingsManager(context: Context) {
         set(value) = prefs.edit().putString(KEY_BACKGROUND_URI, value).apply()
 
     var overlayOpacity: Int
-        get() = prefs.getInt(KEY_OVERLAY_OPACITY, DEFAULT_OVERLAY_OPACITY).coerceIn(30, 95)
-        set(value) = prefs.edit().putInt(KEY_OVERLAY_OPACITY, value.coerceIn(30, 95)).apply()
+        get() = prefs.getInt(KEY_OVERLAY_OPACITY, DEFAULT_OVERLAY_OPACITY).coerceIn(20, 95)
+        set(value) = prefs.edit().putInt(KEY_OVERLAY_OPACITY, value.coerceIn(20, 95)).apply()
 
     companion object {
         private const val PREFS_NAME = "jam_sekolah_prefs"
@@ -44,6 +44,6 @@ class SettingsManager(context: Context) {
         private const val DEFAULT_ALAMAT_SEKOLAH = "Jl. Raya Kalikajar, Wonosobo, Jawa Tengah"
         private const val DEFAULT_RUNNING_TEXT =
             "Selamat datang di Sekolah | Harap menjaga ketertiban dan kebersihan selama Kegiatan Belajar Mengajar berlangsung."
-        private const val DEFAULT_OVERLAY_OPACITY = 80
+        private const val DEFAULT_OVERLAY_OPACITY = 60
     }
 }

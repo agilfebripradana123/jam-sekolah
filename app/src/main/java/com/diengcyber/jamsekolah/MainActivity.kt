@@ -161,7 +161,19 @@ class MainActivity : AppCompatActivity() {
 
         val banner = state.bannerBelAktif
         if (banner != null) {
-            binding.layoutBannerBel.visibility = View.VISIBLE
+            if (binding.layoutBannerBel.visibility != View.VISIBLE) {
+                binding.layoutBannerBel.visibility = View.VISIBLE
+                binding.layoutBannerBel.bringToFront()
+                binding.layoutBannerBel.alpha = 0f
+                binding.layoutBannerBel.scaleX = 0.94f
+                binding.layoutBannerBel.scaleY = 0.94f
+                binding.layoutBannerBel.animate()
+                    .alpha(1f)
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(250L)
+                    .start()
+            }
             binding.tvBannerSesi.text = banner.keterangan
             binding.tvBannerJam.text = "${banner.jamMulai} - ${banner.jamSelesai}"
         } else {

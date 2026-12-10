@@ -68,3 +68,5 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Palet warna Deep Navy, Sky Blue, Emerald, Warm Amber, dan Crisp White diperbarui di `res/values/colors.xml`.
 - Panel glass radius `20dp` dan tombol fokus D-Pad Sky Blue radius `12dp` diperbarui di `bg_tv_card.xml` dan `selector_tv_button.xml`.
 - Dashboard memakai split `38% : 62%`, jam `76sp`, status Emerald, ticker `INFO SEKOLAH`, dan header `GURU PENGAJAR`.
+- Default opacity background overlay diubah menjadi `60%` (rentang `20%`–`95%`) di `SettingsManager.kt` & `SettingsActivity.kt`.
+- Pop-up alert bel (`layoutBannerBel`) diperbesar fullscreen/topmost (`elevation="24dp"`, `translationZ="24dp"`, `bringToFront()`, animasi scale/fade `250ms`, border `#FACC15` `4dp`).

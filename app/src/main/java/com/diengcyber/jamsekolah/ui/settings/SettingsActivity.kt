@@ -202,11 +202,11 @@ class SettingsActivity : AppCompatActivity() {
             Toast.makeText(this, "Background dikembalikan ke default", Toast.LENGTH_SHORT).show()
         }
         binding.btnOpacityKurang.setOnClickListener {
-            settingsManager.overlayOpacity = (settingsManager.overlayOpacity - 5).coerceIn(30, 95)
+            settingsManager.overlayOpacity = (settingsManager.overlayOpacity - 5).coerceIn(20, 95)
             updateOpacityText()
         }
         binding.btnOpacityTambah.setOnClickListener {
-            settingsManager.overlayOpacity = (settingsManager.overlayOpacity + 5).coerceIn(30, 95)
+            settingsManager.overlayOpacity = (settingsManager.overlayOpacity + 5).coerceIn(20, 95)
             updateOpacityText()
         }
         binding.btnPilihLogo.setOnClickListener {

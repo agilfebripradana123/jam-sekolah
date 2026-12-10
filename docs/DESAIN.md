@@ -7,7 +7,7 @@
 
 ## 2. Skema Warna (*Dark Glassmorphism* Kontras Tinggi)
 Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dari jarak 3–5 meter:
-- **Overlay Background:** `#CC0F172A` (dapat disesuaikan opacity-nya)
+- **Overlay Background:** `#CC0F172A` (default opacity `60%`, dapat disesuaikan `20%`–`95%`)
 - **Card / Panel:** `#B31E293B` dengan border `#33FFFFFF`
 - **Aksen Utama (Jam & Sorotan Remote):** `#FACC15` (Amber / Kuning Emas)
 - **Aksen Sekunder:** `#38BDF8` (Sky Blue)
@@ -31,3 +31,4 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
 ## 5. Dukungan Multi-Layar & Dual Input (Touch + Remote Bluetooth)
 - Layout responsif menggunakan `values/dimens.xml` (HP/tablet kecil landscape) dan `values-sw600dp/dimens.xml` (Tablet besar & Smart TV).
 - Mendukung mode Home Launcher (`HOME` + `DEFAULT`) serta dual input sentuhan layar (`clickable="true"`) dan navigasi D-Pad remote Bluetooth (`focusable="true"` + `isFocusableInTouchMode = true`).
+- Pop-up alert bel (`layoutBannerBel`) tampil fullscreen/topmost (`elevation="24dp"`, `translationZ="24dp"`, `bringToFront()`) dengan backdrop `#CC020617`, border `#FACC15` `4dp`, dan animasi masuk `250ms`.
