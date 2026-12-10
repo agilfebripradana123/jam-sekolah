@@ -63,3 +63,8 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - `app/src/main/res/layout/activity_main.xml` (ubah `btnPengaturan` menjadi `ImageButton` ikon gerigi `44dp x 44dp` & hapus duplikat atribut XML)
 - `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt` (fallback default `R.drawable.bg` dan `R.drawable.logo`)
 - `app/src/main/res/layout/activity_settings.xml` & `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt` (preview + tombol pilih & reset background/logo default `R.drawable.bg` & `R.drawable.logo`)
+
+### Pembaruan Desain Glassmorphism:
+- Palet warna Deep Navy, Sky Blue, Emerald, Warm Amber, dan Crisp White diperbarui di `res/values/colors.xml`.
+- Panel glass radius `20dp` dan tombol fokus D-Pad Sky Blue radius `12dp` diperbarui di `bg_tv_card.xml` dan `selector_tv_button.xml`.
+- Dashboard memakai split `38% : 62%`, jam `76sp`, status Emerald, ticker `INFO SEKOLAH`, dan header `GURU PENGAJAR`.
