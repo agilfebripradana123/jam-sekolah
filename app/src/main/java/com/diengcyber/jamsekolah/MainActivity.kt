@@ -110,17 +110,19 @@ class MainActivity : AppCompatActivity() {
         val logoPath = settingsManager.logoUri
         if (!logoPath.isNullOrBlank() && File(logoPath).exists()) {
             binding.ivLogoSekolah.load(File(logoPath)) {
-                error(R.drawable.ic_school_default)
+                error(R.drawable.logo)
             }
         } else {
-            binding.ivLogoSekolah.setImageResource(R.drawable.ic_school_default)
+            binding.ivLogoSekolah.load(R.drawable.logo)
         }
 
         val bgPath = settingsManager.backgroundUri
         if (!bgPath.isNullOrBlank() && File(bgPath).exists()) {
-            binding.ivBackground.load(File(bgPath))
+            binding.ivBackground.load(File(bgPath)) {
+                error(R.drawable.bg)
+            }
         } else {
-            binding.ivBackground.setImageDrawable(null)
+            binding.ivBackground.load(R.drawable.bg)
         }
     }
 

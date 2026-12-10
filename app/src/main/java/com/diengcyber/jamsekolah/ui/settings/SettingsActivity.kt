@@ -76,6 +76,7 @@ class SettingsActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     if (path != null) {
                         settingsManager.logoUri = path
+                        refreshLogoPreview()
                         Toast.makeText(this@SettingsActivity, "Logo sekolah berhasil diperbarui", Toast.LENGTH_SHORT).show()
                     } else {
                         Toast.makeText(this@SettingsActivity, "Gagal menyalin logo sekolah", Toast.LENGTH_SHORT).show()
@@ -188,6 +189,7 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun setupBackgroundAndCsvSection() {
         refreshBackgroundPreview()
+        refreshLogoPreview()
         updateOpacityText()
 
         binding.btnPilihBackground.setOnClickListener {
@@ -209,6 +211,12 @@ class SettingsActivity : AppCompatActivity() {
         }
         binding.btnPilihLogo.setOnClickListener {
             pickLogoLauncher.launch(arrayOf("image/*"))
+        }
+        binding.btnResetLogo.setOnClickListener {
+            InternalStorageHelper.deleteFileIfExists(settingsManager.logoUri)
+            settingsManager.logoUri = null
+            refreshLogoPreview()
+            Toast.makeText(this, "Logo dikembalikan ke default", Toast.LENGTH_SHORT).show()
         }
         binding.btnImportCsv.setOnClickListener {
             importCsvLauncher.launch(arrayOf("text/csv", "text/comma-separated-values", "*/*"))
@@ -281,9 +289,22 @@ class SettingsActivity : AppCompatActivity() {
     private fun refreshBackgroundPreview() {
         val bgPath = settingsManager.backgroundUri
         if (!bgPath.isNullOrBlank() && File(bgPath).exists()) {
-            binding.ivPreviewBg.load(File(bgPath))
+            binding.ivPreviewBg.load(File(bgPath)) {
+                error(R.drawable.bg)
+            }
         } else {
-            binding.ivPreviewBg.setImageDrawable(null)
+            binding.ivPreviewBg.load(R.drawable.bg)
+        }
+    }
+
+    private fun refreshLogoPreview() {
+        val logoPath = settingsManager.logoUri
+        if (!logoPath.isNullOrBlank() && File(logoPath).exists()) {
+            binding.ivPreviewLogo.load(File(logoPath)) {
+                error(R.drawable.logo)
+            }
+        } else {
+            binding.ivPreviewLogo.load(R.drawable.logo)
         }
     }
 

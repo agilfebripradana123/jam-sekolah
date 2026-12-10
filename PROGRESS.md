@@ -54,8 +54,10 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - `app/src/main/AndroidManifest.xml` (pendaftaran `SettingsActivity`)
 - [x] **Tahap 6:** Halaman Pengaturan (Upload jadwal CSV, export template CSV, ganti gambar background & opacity, atur suara bel per sesi + tombol tes bel, edit nama/logo sekolah & running text)
 
-### File yang Dibuat/Diubah pada Tahap 6 (Halaman Pengaturan):
-- `app/src/main/res/layout/item_sesi_bel.xml`
-- `app/src/main/res/layout/activity_settings.xml`
-- `app/src/main/java/com/diengcyber/jamsekolah/ui/adapter/SesiBelAdapter.kt`
 - `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt`
+
+### Pembaruan UI & Asset Default (Tahap 6 Lanjutan):
+- `app/src/main/res/drawable/ic_settings_gear.xml` (ikon gerigi pengaturan putih `#F8FAFC`)
+- `app/src/main/res/layout/activity_main.xml` (ubah `btnPengaturan` menjadi `ImageButton` ikon gerigi `44dp x 44dp` & hapus duplikat atribut XML)
+- `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt` (fallback default `R.drawable.bg` dan `R.drawable.logo`)
+- `app/src/main/res/layout/activity_settings.xml` & `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt` (preview + tombol pilih & reset background/logo default `R.drawable.bg` & `R.drawable.logo`)
