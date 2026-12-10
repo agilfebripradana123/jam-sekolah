@@ -49,6 +49,7 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 ### Penyesuaian Home Launcher (HP/Tablet & Smart TV):
 - `app/src/main/AndroidManifest.xml`: `MainActivity` ditambahkan `android:launchMode="singleTask"` serta kategori `HOME` dan `DEFAULT` pada intent-filter utama.
 - `app/src/main/res/layout/activity_settings.xml` & `SettingsActivity.kt`: ditambahkan tombol `btnGantiLauncher` (`Settings.ACTION_HOME_SETTINGS`).
+- **Layout Responsif Multi-Layar & Dual Input:** Ditambahkan `res/values/dimens.xml` & `res/values-sw600dp/dimens.xml` untuk HP landscape, tablet, dan Smart TV, serta `isFocusableInTouchMode = true` pada `MainActivity.onResume()` untuk dukungan remote Bluetooth.
 - `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt`
 - `app/src/main/AndroidManifest.xml` (pendaftaran `SettingsActivity`)
 - [x] **Tahap 6:** Halaman Pengaturan (Upload jadwal CSV, export template CSV, ganti gambar background & opacity, atur suara bel per sesi + tombol tes bel, edit nama/logo sekolah & running text)

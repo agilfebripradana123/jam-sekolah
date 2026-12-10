@@ -13,7 +13,7 @@
         android:layout_height="wrap_content"
         android:layout_weight="25"
         android:textColor="@color/accent_amber"
-        android:textSize="18sp"
+        android:textSize="@dimen/text_tabel"
         android:textStyle="bold" />
 
     <TextView
@@ -23,7 +23,7 @@
         android:layout_weight="45"
         android:paddingHorizontal="8dp"
         android:textColor="@color/text_primary"
-        android:textSize="18sp" />
+        android:textSize="@dimen/text_tabel" />
 
     <TextView
         android:id="@+id/tvGuru"
@@ -31,6 +31,6 @@
         android:layout_height="wrap_content"
         android:layout_weight="30"
         android:textColor="@color/text_secondary"
-        android:textSize="18sp" />
+        android:textSize="@dimen/text_tabel" />
 
 </LinearLayout>

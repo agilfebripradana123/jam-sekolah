@@ -81,6 +81,8 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         enableImmersiveFullscreen()
         loadSettings()
+        binding.btnPengaturan.isFocusableInTouchMode = true
+        binding.btnPengaturan.requestFocus()
     }
 
     override fun onDestroy() {

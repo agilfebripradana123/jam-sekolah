@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin">28dp</dimen>
+    <dimen name="text_jam_utama">66sp</dimen>
+    <dimen name="text_sesi_judul">24sp</dimen>
+    <dimen name="text_sekolah_nama">22sp</dimen>
+    <dimen name="text_sekolah_alamat">14sp</dimen>
+    <dimen name="text_tanggal">18sp</dimen>
+    <dimen name="text_countdown">20sp</dimen>
+    <dimen name="text_tabel">18sp</dimen>
+    <dimen name="text_running">18sp</dimen>
+    <dimen name="logo_size">52dp</dimen>
+    <dimen name="card_padding">18dp</dimen>
+    <dimen name="button_height">44dp</dimen>
+    <dimen name="text_button">14sp</dimen>
+</resources>

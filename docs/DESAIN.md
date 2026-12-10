@@ -27,3 +27,7 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
   - **Panel Kiri (Jam & Countdown):** `35%` lebar konten.
   - **Panel Kanan (Tabel Jadwal Aktif):** `65%` lebar konten.
 - **Bottom Bar (Running Text):** `8%` tinggi layar.
+
+## 5. Dukungan Multi-Layar & Dual Input (Touch + Remote Bluetooth)
+- Layout responsif menggunakan `values/dimens.xml` (HP/tablet kecil landscape) dan `values-sw600dp/dimens.xml` (Tablet besar & Smart TV).
+- Mendukung mode Home Launcher (`HOME` + `DEFAULT`) serta dual input sentuhan layar (`clickable="true"`) dan navigasi D-Pad remote Bluetooth (`focusable="true"` + `isFocusableInTouchMode = true`).
