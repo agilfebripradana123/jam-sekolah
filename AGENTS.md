@@ -31,3 +31,4 @@ Sebelum menulis atau mengubah kode apa pun, AI Agent **WAJIB** membaca dan memat
 2. Kerjakan secara modular sesuai checklist tahapan di `PROGRESS.md`.
 3. Update `PROGRESS.md` setiap kali selesai menyelesaikan 1 modul/fitur.
 4. Gunakan **Bahasa Indonesia** untuk seluruh teks UI dan komentar dokumentasi utama.
+5. **Git Commit & Push per Sesi:** Setiap selesai menyelesaikan 1 sesi tugas/fitur dan memperbarui `PROGRESS.md`, WAJIB jalankan `git status` (pastikan berada di dalam direktori project `JamSekolah` agar tidak menyertakan file luar), lalu lakukan `git add .`, `git commit -m "<pesan commit konvensional>"`, dan `git push origin main` ke repository `https://github.com/agilfebripradana123/jam-sekolah.git` (gunakan pemisah titik koma `;` untuk PowerShell di Windows).
