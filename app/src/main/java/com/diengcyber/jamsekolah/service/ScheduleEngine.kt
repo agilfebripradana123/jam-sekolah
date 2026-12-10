@@ -42,12 +42,24 @@ class ScheduleEngine(
     private var lastTriggeredKey: String? = null
     private var bannerHideAtMillis: Long = 0L
     private var activeBannerEntity: JampelEntity? = null
+    @Volatile
+    private var testTimeOffsetMillis: Long = 0L
+
+    fun setTestTimeOffset(offsetMillis: Long) {
+        testTimeOffsetMillis = offsetMillis
+        lastTriggeredKey = null
+        activeBannerEntity = null
+    }
+
+    fun getTestTimeOffset(): Long = testTimeOffsetMillis
 
     fun start(scope: CoroutineScope) {
         stop()
         tickerJob = scope.launch {
             while (isActive) {
-                val now = Calendar.getInstance()
+                val now = Calendar.getInstance().apply {
+                    timeInMillis = System.currentTimeMillis() + testTimeOffsetMillis
+                }
                 val hariIni = TimeHelper.getHariIndonesia(now)
 
                 if (hariIni != currentDayObserved) {
@@ -82,7 +94,7 @@ class ScheduleEngine(
 
     private fun evaluateTick(now: Calendar, hariIni: String) {
         val currentSec = TimeHelper.getCurrentSecondsOfDay(now)
-        val nowMillis = System.currentTimeMillis()
+        val nowMillis = System.currentTimeMillis() + testTimeOffsetMillis
 
         var sesiAktif: JampelWithDetails? = null
         var sesiBerikutnya: JampelEntity? = null

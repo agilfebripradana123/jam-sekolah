@@ -95,6 +95,21 @@
                 android:textStyle="bold" />
 
             <Button
+                android:id="@+id/btnTestJam"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/selector_tv_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:paddingHorizontal="12dp"
+                android:text="SET JAM"
+                android:textColor="@color/accent_secondary"
+                android:textSize="@dimen/text_button"
+                android:textStyle="bold" />
+
+            <Button
                 android:id="@+id/btnTestBel"
                 android:layout_width="wrap_content"
                 android:layout_height="44dp"
@@ -197,6 +212,20 @@
                             android:textStyle="bold" />
                     </LinearLayout>
                 </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvModeTestJam"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:background="@color/accent_primary"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="2dp"
+                    android:text="MODE TEST JAM"
+                    android:textColor="@color/bg_overlay_base"
+                    android:textSize="11sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/tvTanggalPanel"
@@ -452,6 +481,21 @@
                 android:layout_marginTop="10dp"
                 android:textColor="@color/accent_secondary"
                 android:textSize="@dimen/text_banner_jam"
+                android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/btnTutupBanner"
+                android:layout_width="wrap_content"
+                android:layout_height="44dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/selector_tv_button"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:paddingHorizontal="24dp"
+                android:text="OK / TUTUP"
+                android:textColor="@color/text_primary"
+                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
