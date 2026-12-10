@@ -154,7 +154,7 @@
                         android:id="@+id/ivPreviewBg"
                         android:layout_width="96dp"
                         android:layout_height="54dp"
-                        android:background="#33000000"
+                        android:background="@color/surface_card_elevated"
                         android:contentDescription="Preview Background"
                         android:scaleType="centerCrop" />
 
@@ -257,7 +257,7 @@
                         android:id="@+id/ivPreviewLogo"
                         android:layout_width="54dp"
                         android:layout_height="54dp"
-                        android:background="#33000000"
+                        android:background="@color/surface_card_elevated"
                         android:contentDescription="Preview Logo"
                         android:padding="4dp"
                         android:scaleType="fitCenter" />

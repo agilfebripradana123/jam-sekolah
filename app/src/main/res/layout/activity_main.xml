@@ -114,7 +114,7 @@
                 app:iconGravity="textStart"
                 app:iconPadding="0dp"
                 app:iconSize="26dp"
-                app:iconTint="#F8FAFC" />
+                app:iconTint="@color/text_primary" />
         </LinearLayout>
 
         <!-- MAIN CONTENT (80%) -->
@@ -222,7 +222,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="#440F172A"
+                    android:background="@color/surface_card_elevated"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="10dp">
@@ -322,12 +322,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="14dp"
-                android:background="@color/accent_amber"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="INFO SEKOLAH"
+                android:background="@drawable/bg_info_pill"
+                android:paddingHorizontal="14dp"
+                android:paddingVertical="5dp"
+                android:text="INFO"
                 android:textColor="@color/bg_overlay_base"
-                android:textSize="14sp"
+                android:textSize="13sp"
                 android:textStyle="bold" />
 
             <TextView
@@ -349,7 +349,7 @@
         android:id="@+id/layoutBannerBel"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:background="#CC020617"
+        android:background="@color/scrim_alert"
         android:elevation="24dp"
         android:translationZ="24dp"
         android:visibility="gone"
@@ -375,7 +375,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="🔔 BEL SEKOLAH BERBUNYI"
-                android:textColor="#FACC15"
+                android:textColor="@color/accent_primary"
                 android:textSize="@dimen/text_banner_label"
                 android:textStyle="bold" />
 
@@ -385,7 +385,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:textColor="#F8FAFC"
+                android:textColor="@color/text_primary"
                 android:textSize="@dimen/text_banner_sesi"
                 android:textStyle="bold" />
 
@@ -394,7 +394,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:textColor="#38BDF8"
+                android:textColor="@color/accent_secondary"
                 android:textSize="@dimen/text_banner_jam"
                 android:textStyle="bold" />
         </LinearLayout>

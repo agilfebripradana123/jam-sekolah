@@ -127,19 +127,22 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun renderUiState(state: ScheduleUiState) {
+        val active = state.sesiAktif
         binding.tvTanggal.text = state.tanggalLengkap
         binding.tvJamDigital.text = state.jamDigital
-        binding.tvStatusSesi.text = state.statusKeterangan
-        binding.tvCountdown.text = "Sisa Waktu: ${state.sisaWaktuFormatted}"
+        binding.tvStatusSesi.text = active?.jampel?.keterangan ?: "STANDBY"
+        binding.tvCountdown.text = when {
+            active != null -> "Sisa: ${state.sisaWaktuFormatted}"
+            state.sesiBerikutnya != null -> "Mulai dalam: ${state.sisaWaktuFormatted}"
+            else -> "-- : --"
+        }
 
         val next = state.sesiBerikutnya
         binding.tvSesiBerikutnya.text = if (next != null) {
-            "${next.keterangan} (${next.jamMulai} - ${next.jamSelesai})"
+            "${next.jamMulai} • ${next.keterangan}"
         } else {
-            "Tidak ada sesi lagi hari ini"
+            "Tidak ada jadwal tersisa"
         }
-
-        val active = state.sesiAktif
         if (active != null && active.details.isNotEmpty()) {
             binding.layoutHeaderTabel.visibility = View.VISIBLE
             binding.rvJadwalDetail.visibility = View.VISIBLE

@@ -70,3 +70,4 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Dashboard memakai split `38% : 62%`, jam `76sp`, status Emerald, ticker `INFO SEKOLAH`, dan header `GURU PENGAJAR`.
 - Default opacity background overlay diubah menjadi `60%` (rentang `20%`–`95%`) di `SettingsManager.kt` & `SettingsActivity.kt`.
 - Pop-up alert bel (`layoutBannerBel`) diperbesar fullscreen/topmost (`elevation="24dp"`, `translationZ="24dp"`, `bringToFront()`, animasi scale/fade `250ms`, border `#FACC15` `4dp`).
+- Penyatuan sistem warna terpusat di `res/values/colors.xml`, `bg_tv_card.xml` (`16dp`), `selector_tv_button.xml`, penghapusan duplikasi status KBM di panel kiri (`STANDBY` / countdown), serta ticker footer `INFO` dengan `bg_info_pill.xml`.
