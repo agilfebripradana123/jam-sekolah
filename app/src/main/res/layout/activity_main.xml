@@ -140,16 +140,57 @@
                 android:orientation="vertical"
                 android:padding="@dimen/card_padding">
 
-                <TextView
-                    android:id="@+id/tvJamDigital"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFeatureSettings="tnum"
-                    android:text="00:00:00"
-                    android:textColor="@color/accent_amber"
-                    android:textSize="76sp"
-                    android:textStyle="bold"
-                    android:typeface="monospace" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvJamDigital"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFeatureSettings="tnum"
+                        android:text="00:00"
+                        android:textColor="@color/accent_primary"
+                        android:textSize="@dimen/text_jam_utama"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvJamDetik"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFeatureSettings="tnum"
+                            android:text=":00"
+                            android:textColor="@color/text_primary"
+                            android:textSize="@dimen/text_jam_detik"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvZonaWaktu"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="WIB"
+                            android:textColor="@color/accent_secondary"
+                            android:textSize="@dimen/text_jam_wib"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvTanggalPanel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:gravity="center"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="@dimen/text_tanggal" />
 
                 <TextView
                     android:id="@+id/tvStatusSesi"

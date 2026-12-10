@@ -15,7 +15,7 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
 - **Teks Sekunder:** `#94A3B8` (Slate 400)
 
 ## 3. Tipografi TV
-- **Jam Utama:** `68sp`, Bold, Monospace (`HH:mm:ss`).
+- **Jam Utama:** `66sp` TV / `36sp` HP, Bold dengan `fontFeatureSettings="tnum"`; `HH:mm` berwarna emas, `:ss` dan label `WIB` dipisah secara visual, tanggal lengkap Bahasa Indonesia tampil di bawah.
 - **Judul Sesi:** `28sp`, Bold.
 - **Nama Sekolah:** `22sp`, Bold.
 - **Tabel Jadwal:** `18sp` – `20sp` (header dan isi tabel).

@@ -2,6 +2,8 @@
 <resources>
     <dimen name="screen_margin">28dp</dimen>
     <dimen name="text_jam_utama">66sp</dimen>
+    <dimen name="text_jam_detik">30sp</dimen>
+    <dimen name="text_jam_wib">16sp</dimen>
     <dimen name="text_sesi_judul">24sp</dimen>
     <dimen name="text_sekolah_nama">22sp</dimen>
     <dimen name="text_sekolah_alamat">14sp</dimen>

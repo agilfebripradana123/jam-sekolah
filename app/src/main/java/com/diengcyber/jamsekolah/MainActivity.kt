@@ -129,7 +129,15 @@ class MainActivity : AppCompatActivity() {
     private fun renderUiState(state: ScheduleUiState) {
         val active = state.sesiAktif
         binding.tvTanggal.text = state.tanggalLengkap
-        binding.tvJamDigital.text = state.jamDigital
+        binding.tvTanggalPanel.text = state.tanggalLengkap
+        val jamParts = state.jamDigital.split(":")
+        if (jamParts.size >= 3) {
+            binding.tvJamDigital.text = "${jamParts[0]}:${jamParts[1]}"
+            binding.tvJamDetik.text = ":${jamParts[2]}"
+        } else {
+            binding.tvJamDigital.text = state.jamDigital
+            binding.tvJamDetik.text = ""
+        }
         binding.tvStatusSesi.text = active?.jampel?.keterangan ?: "STANDBY"
         binding.tvCountdown.text = when {
             active != null -> "Sisa: ${state.sisaWaktuFormatted}"
