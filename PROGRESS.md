@@ -57,7 +57,9 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt`
 
 ### Pembaruan UI & Asset Default (Tahap 6 Lanjutan):
+- `app/src/main/res/drawable/ic_settings.xml` (ikon gerigi Material Design 24dp)
 - `app/src/main/res/drawable/ic_settings_gear.xml` (ikon gerigi pengaturan putih `#F8FAFC`)
+- `app/src/main/res/layout/activity_main.xml` (ubah `btnPengaturan` menjadi `MaterialButton` dengan `app:icon` dan `app:backgroundTint="@null"`)
 - `app/src/main/res/layout/activity_main.xml` (ubah `btnPengaturan` menjadi `ImageButton` ikon gerigi `44dp x 44dp` & hapus duplikat atribut XML)
 - `app/src/main/java/com/diengcyber/jamsekolah/MainActivity.kt` (fallback default `R.drawable.bg` dan `R.drawable.logo`)
 - `app/src/main/res/layout/activity_settings.xml` & `app/src/main/java/com/diengcyber/jamsekolah/ui/settings/SettingsActivity.kt` (preview + tombol pilih & reset background/logo default `R.drawable.bg` & `R.drawable.logo`)

@@ -94,7 +94,7 @@
                 android:textSize="@dimen/text_tabel"
                 android:textStyle="bold" />
 
-            <ImageButton
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnPengaturan"
                 android:layout_width="44dp"
                 android:layout_height="44dp"
@@ -103,9 +103,18 @@
                 android:contentDescription="Pengaturan"
                 android:focusable="true"
                 android:focusableInTouchMode="true"
-                android:padding="10dp"
-                android:scaleType="fitCenter"
-                android:src="@drawable/ic_settings_gear" />
+                android:insetLeft="0dp"
+                android:insetTop="0dp"
+                android:insetRight="0dp"
+                android:insetBottom="0dp"
+                android:padding="0dp"
+                android:text=""
+                app:backgroundTint="@null"
+                app:icon="@drawable/ic_settings"
+                app:iconGravity="textStart"
+                app:iconPadding="0dp"
+                app:iconSize="26dp"
+                app:iconTint="#F8FAFC" />
         </LinearLayout>
 
         <!-- MAIN CONTENT (80%) -->
