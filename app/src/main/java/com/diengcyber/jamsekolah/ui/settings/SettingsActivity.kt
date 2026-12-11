@@ -51,21 +51,9 @@ class SettingsActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
             if (uris.isEmpty()) return@registerForActivityResult
             lifecycleScope.launch(Dispatchers.IO) {
-                val currentList = settingsManager.backgroundUris.filter { File(it).exists() }.toMutableList()
-                val remaining = SettingsManager.MAX_BACKGROUND_IMAGES - currentList.size
-                if (remaining <= 0) {
-                    withContext(Dispatchers.Main) {
-                        Toast.makeText(
-                            this@SettingsActivity,
-                            "Maksimal ${SettingsManager.MAX_BACKGROUND_IMAGES} gambar background. Reset dulu jika ingin ganti.",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-                    return@launch
-                }
-
-                var added = 0
-                for (uri in uris.take(remaining)) {
+                InternalStorageHelper.clearFolder(this@SettingsActivity, "backgrounds")
+                val newList = mutableListOf<String>()
+                for (uri in uris.take(SettingsManager.MAX_BACKGROUND_IMAGES)) {
                     val path = InternalStorageHelper.copyUriToInternalStorage(
                         this@SettingsActivity,
                         uri,
@@ -73,21 +61,22 @@ class SettingsActivity : AppCompatActivity() {
                         "bg"
                     )
                     if (path != null) {
-                        currentList.add(path)
-                        added++
+                        newList.add(path)
                     }
                 }
 
                 withContext(Dispatchers.Main) {
-                    if (added > 0) {
-                        settingsManager.backgroundUris = currentList
+                    if (newList.isNotEmpty()) {
+                        settingsManager.backgroundUris = newList
                         refreshBackgroundPreview()
                         Toast.makeText(
                             this@SettingsActivity,
-                            "$added gambar ditambahkan (Total: ${currentList.size}/${SettingsManager.MAX_BACKGROUND_IMAGES})",
+                            "${newList.size} foto background diterapkan",
                             Toast.LENGTH_SHORT
                         ).show()
                     } else {
+                        settingsManager.backgroundUris = emptyList()
+                        refreshBackgroundPreview()
                         Toast.makeText(this@SettingsActivity, "Gagal menyalin gambar background", Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -337,11 +326,12 @@ class SettingsActivity : AppCompatActivity() {
         binding.layoutBgThumbnails.removeAllViews()
 
         if (customFiles.isNotEmpty()) {
+            binding.layoutBgThumbnails.visibility = View.VISIBLE
             binding.ivPreviewBg.load(customFiles.first()) {
                 error(R.drawable.bg)
             }
             binding.tvBgInfo.text =
-                "Mode Custom (${customFiles.size}/${SettingsManager.MAX_BACKGROUND_IMAGES}) — klik gambar untuk hapus"
+                "Foto Custom (${customFiles.size}/${SettingsManager.MAX_BACKGROUND_IMAGES}) — klik untuk hapus"
 
             customFiles.forEach { file ->
                 val itemBox = FrameLayout(this).apply {
@@ -387,23 +377,9 @@ class SettingsActivity : AppCompatActivity() {
                 binding.layoutBgThumbnails.addView(itemBox)
             }
         } else {
-            val defaultResIds = listOf("bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg6", "bg7", "bg8", "bg9")
-                .mapNotNull { name -> resources.getIdentifier(name, "drawable", packageName).takeIf { it != 0 } }
-                .ifEmpty { listOf(R.drawable.bg) }
-            binding.ivPreviewBg.load(defaultResIds.first())
-            binding.tvBgInfo.text = "Mode Bawaan (${defaultResIds.size} gambar)"
-
-            defaultResIds.forEach { resId ->
-                val iv = ImageView(this).apply {
-                    layoutParams = LinearLayout.LayoutParams(90.dpToPx(), 54.dpToPx()).apply {
-                        marginEnd = 8.dpToPx()
-                        gravity = Gravity.CENTER_VERTICAL
-                    }
-                    scaleType = ImageView.ScaleType.CENTER_CROP
-                    load(resId)
-                }
-                binding.layoutBgThumbnails.addView(iv)
-            }
+            binding.layoutBgThumbnails.visibility = View.GONE
+            binding.ivPreviewBg.load(R.drawable.bg)
+            binding.tvBgInfo.text = "Mode Bawaan (belum ada foto custom)"
         }
     }
 
