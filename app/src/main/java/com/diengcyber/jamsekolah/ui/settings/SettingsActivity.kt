@@ -3,8 +3,14 @@ package com.diengcyber.jamsekolah.ui.settings
 import android.content.Intent
 import android.os.Bundle
 import android.provider.Settings
+import android.graphics.Color
+import android.view.Gravity
+import android.view.View
 import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -328,17 +334,76 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun refreshBackgroundPreview() {
         val customFiles = settingsManager.backgroundUris.map { File(it) }.filter { it.exists() }
+        binding.layoutBgThumbnails.removeAllViews()
+
         if (customFiles.isNotEmpty()) {
             binding.ivPreviewBg.load(customFiles.first()) {
                 error(R.drawable.bg)
             }
-            binding.tvBgInfo.text = "Custom: ${customFiles.size} / ${SettingsManager.MAX_BACKGROUND_IMAGES} gambar"
+            binding.tvBgInfo.text =
+                "Mode Custom (${customFiles.size}/${SettingsManager.MAX_BACKGROUND_IMAGES}) — klik gambar untuk hapus"
+
+            customFiles.forEach { file ->
+                val itemBox = FrameLayout(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(96.dpToPx(), 58.dpToPx()).apply {
+                        marginEnd = 8.dpToPx()
+                        gravity = Gravity.CENTER_VERTICAL
+                    }
+                    setBackgroundResource(R.drawable.selector_tv_button)
+                    setPadding(3.dpToPx(), 3.dpToPx(), 3.dpToPx(), 3.dpToPx())
+                    isFocusable = true
+                    isClickable = true
+                    isFocusableInTouchMode = true
+                    contentDescription = "Hapus background ${file.name}"
+                    setOnClickListener {
+                        InternalStorageHelper.deleteFileIfExists(file.absolutePath)
+                        settingsManager.backgroundUris = settingsManager.backgroundUris.filter { it != file.absolutePath }
+                        refreshBackgroundPreview()
+                        Toast.makeText(this@SettingsActivity, "Gambar background dihapus", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                val iv = ImageView(this).apply {
+                    layoutParams = FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.MATCH_PARENT
+                    )
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    load(file) { error(R.drawable.bg) }
+                }
+                val badge = TextView(this).apply {
+                    layoutParams = FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.TOP or Gravity.END
+                    )
+                    text = "✕"
+                    textSize = 11f
+                    setTextColor(Color.WHITE)
+                    setBackgroundColor(0xCCDC2626.toInt())
+                    setPadding(5.dpToPx(), 1.dpToPx(), 5.dpToPx(), 1.dpToPx())
+                }
+                itemBox.addView(iv)
+                itemBox.addView(badge)
+                binding.layoutBgThumbnails.addView(itemBox)
+            }
         } else {
-            val defaultCount = listOf("bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg6", "bg7", "bg8", "bg9")
-                .count { resources.getIdentifier(it, "drawable", packageName) != 0 }
-                .coerceAtLeast(1)
-            binding.ivPreviewBg.load(R.drawable.bg)
-            binding.tvBgInfo.text = "Default: $defaultCount gambar"
+            val defaultResIds = listOf("bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg6", "bg7", "bg8", "bg9")
+                .mapNotNull { name -> resources.getIdentifier(name, "drawable", packageName).takeIf { it != 0 } }
+                .ifEmpty { listOf(R.drawable.bg) }
+            binding.ivPreviewBg.load(defaultResIds.first())
+            binding.tvBgInfo.text = "Mode Bawaan (${defaultResIds.size} gambar)"
+
+            defaultResIds.forEach { resId ->
+                val iv = ImageView(this).apply {
+                    layoutParams = LinearLayout.LayoutParams(90.dpToPx(), 54.dpToPx()).apply {
+                        marginEnd = 8.dpToPx()
+                        gravity = Gravity.CENTER_VERTICAL
+                    }
+                    scaleType = ImageView.ScaleType.CENTER_CROP
+                    load(resId)
+                }
+                binding.layoutBgThumbnails.addView(iv)
+            }
         }
     }
 

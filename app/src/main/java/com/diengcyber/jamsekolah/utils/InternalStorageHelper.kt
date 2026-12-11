@@ -1,6 +1,8 @@
 package com.diengcyber.jamsekolah.utils
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import android.webkit.MimeTypeMap
 import java.io.File
@@ -24,8 +26,13 @@ object InternalStorageHelper {
             }
 
             val ext = getExtension(context, sourceUri)
-            val fileName = "${prefixName}_${System.currentTimeMillis()}${if (ext.isNotEmpty()) ".$ext" else ""}"
+            val isBg = subFolder == "backgrounds"
+            val fileName = "${prefixName}_${System.currentTimeMillis()}${if (isBg) ".jpg" else if (ext.isNotEmpty()) ".$ext" else ""}"
             val targetFile = File(targetDir, fileName)
+
+            if (isBg && trySaveCompressedBackground(context, sourceUri, targetFile)) {
+                return targetFile.absolutePath
+            }
 
             context.contentResolver.openInputStream(sourceUri)?.use { input ->
                 FileOutputStream(targetFile).use { output ->
@@ -57,6 +64,46 @@ object InternalStorageHelper {
             }
         } catch (_: Exception) {
             // Abaikan kegagalan hapus folder
+        }
+    }
+
+    private fun trySaveCompressedBackground(context: Context, sourceUri: Uri, targetFile: File): Boolean {
+        return try {
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            context.contentResolver.openInputStream(sourceUri)?.use {
+                BitmapFactory.decodeStream(it, null, bounds)
+            } ?: return false
+            if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return false
+
+            var sampleSize = 1
+            while ((bounds.outWidth / sampleSize) > 1920 || (bounds.outHeight / sampleSize) > 1080) {
+                sampleSize *= 2
+            }
+
+            val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+            val decoded = context.contentResolver.openInputStream(sourceUri)?.use {
+                BitmapFactory.decodeStream(it, null, decodeOpts)
+            } ?: return false
+
+            val scale = minOf(1920f / decoded.width, 1080f / decoded.height, 1f)
+            val finalBitmap = if (scale < 1f) {
+                Bitmap.createScaledBitmap(
+                    decoded,
+                    (decoded.width * scale).toInt().coerceAtLeast(1),
+                    (decoded.height * scale).toInt().coerceAtLeast(1),
+                    true
+                ).also { if (it !== decoded) decoded.recycle() }
+            } else {
+                decoded
+            }
+
+            FileOutputStream(targetFile).use { out ->
+                finalBitmap.compress(Bitmap.CompressFormat.JPEG, 85, out)
+            }
+            finalBitmap.recycle()
+            true
+        } catch (_: Exception) {
+            false
         }
     }
 

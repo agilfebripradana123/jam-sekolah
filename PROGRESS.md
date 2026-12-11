@@ -78,3 +78,4 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Footer layar utama hanya menampilkan *running text* tanpa kapsul label `INFO`, dan form input *running text* di Pengaturan dihapus karena dikelola melalui baris `#info` pada CSV.
 - Slideshow background otomatis mendukung hingga 10 gambar (default `bg`–`bg9` atau multi-pilih custom internal storage) dengan transisi fade (`800ms`) dan pengaturan durasi ganti (`5`–`120` detik).
 - Pop-up alert bel diperbesar tanpa tombol tutup, ditambah pemicu bel & pop-up otomatis untuk waktu pulang saat sesi terakhir selesai.
+- Manajemen gambar background ditingkatkan: thumbnail strip di Pengaturan dengan hapus per gambar, kompresi otomatis maks `1920x1080` JPEG 85% saat upload, serta optimasi aset bawaan (`bg`–`bg5` & `logo.png`) ke `res/drawable-nodpi/`.
