@@ -460,16 +460,17 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
             android:background="@drawable/bg_banner_bel"
             android:gravity="center"
             android:orientation="vertical"
-            android:padding="40dp"
+            android:padding="48dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHeight_percent="0.78"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintWidth_percent="0.80">
+            app:layout_constraintWidth_percent="0.90">
 
             <TextView
                 android:layout_width="wrap_content"
@@ -483,7 +484,7 @@
                 android:id="@+id/tvBannerSesi"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="20dp"
                 android:gravity="center"
                 android:textColor="@color/text_primary"
                 android:textSize="@dimen/text_banner_sesi"
@@ -493,24 +494,9 @@
                 android:id="@+id/tvBannerJam"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="14dp"
                 android:textColor="@color/accent_secondary"
                 android:textSize="@dimen/text_banner_jam"
-                android:textStyle="bold" />
-
-            <Button
-                android:id="@+id/btnTutupBanner"
-                android:layout_width="wrap_content"
-                android:layout_height="44dp"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/selector_tv_button"
-                android:clickable="true"
-                android:focusable="true"
-                android:focusableInTouchMode="true"
-                android:paddingHorizontal="24dp"
-                android:text="OK / TUTUP"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>

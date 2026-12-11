@@ -17,7 +17,7 @@
     <dimen name="card_padding">18dp</dimen>
     <dimen name="button_height">44dp</dimen>
     <dimen name="text_button">15sp</dimen>
-    <dimen name="text_banner_label">30sp</dimen>
-    <dimen name="text_banner_sesi">52sp</dimen>
-    <dimen name="text_banner_jam">34sp</dimen>
+    <dimen name="text_banner_label">36sp</dimen>
+    <dimen name="text_banner_sesi">64sp</dimen>
+    <dimen name="text_banner_jam">40sp</dimen>
 </resources>

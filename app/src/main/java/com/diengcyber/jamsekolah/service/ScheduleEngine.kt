@@ -122,6 +122,32 @@ class ScheduleEngine(
             }
         }
 
+        // Trigger bel & pop-up pulang saat sesi terakhir hari ini selesai
+        val lastSession = todaySchedules.maxByOrNull {
+            TimeHelper.parseTimeToSeconds(it.jampel.jamSelesai) ?: -1
+        }
+        val lastEndSec = lastSession?.let { TimeHelper.parseTimeToSeconds(it.jampel.jamSelesai) }
+        if (lastSession != null && lastEndSec != null && currentSec in lastEndSec..(lastEndSec + 2)) {
+            val hasSessionStartingAtEnd = todaySchedules.any {
+                TimeHelper.parseTimeToSeconds(it.jampel.jamMulai) == lastEndSec
+            }
+            if (!hasSessionStartingAtEnd) {
+                val pulangKey = "${hariIni}_PULANG_${lastSession.jampel.jamSelesai}"
+                if (pulangKey != lastTriggeredKey) {
+                    lastTriggeredKey = pulangKey
+                    bellAudioPlayer.playBell(null)
+                    activeBannerEntity = JampelEntity(
+                        id = -1,
+                        hari = hariIni,
+                        jamMulai = lastSession.jampel.jamSelesai,
+                        jamSelesai = lastSession.jampel.jamSelesai,
+                        keterangan = "WAKTU PULANG / KBM SELESAI"
+                    )
+                    bannerHideAtMillis = nowMillis + BANNER_DURATION_MS
+                }
+            }
+        }
+
         if (activeBannerEntity != null && nowMillis >= bannerHideAtMillis) {
             activeBannerEntity = null
         }

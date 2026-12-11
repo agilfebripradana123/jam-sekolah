@@ -72,7 +72,6 @@ class MainActivity : AppCompatActivity() {
             binding.layoutBannerBel.visibility = View.GONE
         }
         binding.layoutBannerBel.setOnClickListener { dismissBanner() }
-        binding.btnTutupBanner.setOnClickListener { dismissBanner() }
 
         binding.btnTestJam.setOnClickListener {
             showTestJamDialog()
@@ -95,7 +94,6 @@ class MainActivity : AppCompatActivity() {
                     .start()
                 binding.tvBannerSesi.text = "TES POP-UP & BEL"
                 binding.tvBannerJam.text = "Simulasi Notifikasi Bel"
-                binding.btnTutupBanner.requestFocus()
                 delay(10_000L)
                 binding.layoutBannerBel.visibility = View.GONE
             }
@@ -335,7 +333,11 @@ class MainActivity : AppCompatActivity() {
                     .start()
             }
             binding.tvBannerSesi.text = banner.keterangan
-            binding.tvBannerJam.text = "${banner.jamMulai} - ${banner.jamSelesai}"
+            binding.tvBannerJam.text = if (banner.jamMulai == banner.jamSelesai) {
+                "Pukul ${banner.jamMulai}"
+            } else {
+                "${banner.jamMulai} - ${banner.jamSelesai}"
+            }
         } else {
             binding.layoutBannerBel.visibility = View.GONE
         }
