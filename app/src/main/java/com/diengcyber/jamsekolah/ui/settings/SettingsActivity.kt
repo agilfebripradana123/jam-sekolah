@@ -95,9 +95,14 @@ class SettingsActivity : AppCompatActivity() {
                     } ?: Result.failure(IllegalStateException("Gagal membuka file CSV"))
                 }
                 result.onSuccess { summary ->
+                    if (!summary.infoText.isNullOrBlank()) {
+                        settingsManager.runningText = summary.infoText
+                        binding.etRunningText.setText(summary.infoText)
+                    }
+                    val infoMsg = if (!summary.infoText.isNullOrBlank()) " + berita INFO" else ""
                     Toast.makeText(
                         this@SettingsActivity,
-                        "Berhasil mengimpor ${summary.jumlahSesi} sesi dan ${summary.jumlahDetail} jadwal kelas",
+                        "Berhasil mengimpor ${summary.jumlahSesi} sesi dan ${summary.jumlahDetail} jadwal kelas$infoMsg",
                         Toast.LENGTH_LONG
                     ).show()
                 }.onFailure { err ->
@@ -114,7 +119,11 @@ class SettingsActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.CreateDocument("text/csv")) { uri ->
             uri ?: return@registerForActivityResult
             lifecycleScope.launch {
-                val result = CsvScheduleParser.exportTemplateToUri(this@SettingsActivity, uri)
+                val result = CsvScheduleParser.exportTemplateToUri(
+                    this@SettingsActivity,
+                    uri,
+                    settingsManager.runningText
+                )
                 result.onSuccess {
                     Toast.makeText(this@SettingsActivity, "Template CSV berhasil disimpan", Toast.LENGTH_SHORT).show()
                 }.onFailure { err ->

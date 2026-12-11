@@ -24,8 +24,9 @@ Menyimpan detail kelas, mata pelajaran, dan guru yang berelasi dengan sesi `jamp
 | `kelas` | `TEXT` | Nama kelas (contoh: `X RPL 1`) |
 
 ## 2. Spesifikasi Format CSV Gabungan (Import/Export)
-File CSV wajib menggunakan header berikut pada baris pertama:
+File CSV dapat diawali baris opsional `#info,"<teks berita ticker INFO>"` sebelum header jadwal. Header jadwal wajib menggunakan format berikut:
 ```csv
+#info,"Berita sekolah..."
 hari,jam_mulai,jam_selesai,keterangan,kelas,mapel,guru
 ```
 

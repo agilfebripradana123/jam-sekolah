@@ -161,6 +161,11 @@
                 android:orientation="vertical"
                 android:padding="@dimen/card_padding">
 
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.4" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -230,7 +235,7 @@
                     android:id="@+id/tvTanggalPanel"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
+                    android:layout_marginTop="16dp"
                     android:gravity="center"
                     android:textColor="@color/text_primary"
                     android:textSize="@dimen/text_tanggal"
@@ -240,7 +245,7 @@
                     android:id="@+id/tvStatusSesi"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="20dp"
                     android:gravity="center"
                     android:text="MEMUAT JADWAL..."
                     android:textColor="@color/accent_emerald"
@@ -252,7 +257,7 @@
                     style="@android:style/Widget.ProgressBar.Horizontal"
                     android:layout_width="match_parent"
                     android:layout_height="12dp"
-                    android:layout_marginTop="12dp"
+                    android:layout_marginTop="16dp"
                     android:max="100"
                     android:progress="0"
                     android:progressTint="@color/accent_sky"
@@ -272,7 +277,7 @@
                 <Space
                     android:layout_width="match_parent"
                     android:layout_height="0dp"
-                    android:layout_weight="1" />
+                    android:layout_weight="0.6" />
 
                 <View
                     android:layout_width="match_parent"
@@ -298,6 +303,11 @@
                     android:textColor="@color/text_primary"
                     android:textSize="@dimen/text_tabel"
                     android:textStyle="bold" />
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="0.3" />
             </LinearLayout>
 
             <!-- KOLOM KANAN (64%) -->

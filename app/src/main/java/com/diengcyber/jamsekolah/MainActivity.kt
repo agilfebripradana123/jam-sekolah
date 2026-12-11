@@ -104,8 +104,12 @@ class MainActivity : AppCompatActivity() {
         }
         binding.btnPengaturan.requestFocus()
 
-        lifecycleScope.launch(Dispatchers.IO) {
-            CsvScheduleParser.seedFromAssetsIfEmpty(this@MainActivity, dao)
+        lifecycleScope.launch {
+            val seededInfo = CsvScheduleParser.seedFromAssetsIfEmpty(this@MainActivity, dao)
+            if (!seededInfo.isNullOrBlank()) {
+                settingsManager.runningText = seededInfo
+                binding.tvRunningText.text = seededInfo
+            }
         }
 
         lifecycleScope.launch {

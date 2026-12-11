@@ -13,7 +13,8 @@ import java.io.InputStreamReader
 
 data class ImportSummary(
     val jumlahSesi: Int,
-    val jumlahDetail: Int
+    val jumlahDetail: Int,
+    val infoText: String? = null
 )
 
 object CsvScheduleParser {
@@ -33,12 +34,29 @@ object CsvScheduleParser {
         runCatching {
             val lines = BufferedReader(InputStreamReader(inputStream, Charsets.UTF_8))
                 .readLines()
-                .map { it.trim() }
+                .mapIndexed { index, s -> if (index == 0) s.removePrefix("\uFEFF").trim() else s.trim() }
                 .filter { it.isNotEmpty() }
 
             require(lines.isNotEmpty()) { "File CSV kosong." }
 
-            val headerLine = lines.first().removePrefix("\uFEFF")
+            var infoText: String? = null
+            val dataLines = mutableListOf<String>()
+            for (line in lines) {
+                if (line.lowercase().startsWith("#info")) {
+                    val infoDelimiter = if (line.count { it == ';' } > line.count { it == ',' } && !line.contains(",\"")) ';' else ','
+                    val cols = splitCsvLine(line, infoDelimiter)
+                    val parsedInfo = cols.getOrNull(1)?.trim().orEmpty()
+                    if (parsedInfo.isNotEmpty()) {
+                        infoText = parsedInfo
+                    }
+                } else {
+                    dataLines.add(line)
+                }
+            }
+
+            require(dataLines.isNotEmpty()) { "Header CSV tidak ditemukan." }
+
+            val headerLine = dataLines.first()
             val delimiter = if (headerLine.count { it == ';' } > headerLine.count { it == ',' }) ';' else ','
             val headers = splitCsvLine(headerLine, delimiter).map { it.trim().lowercase() }
 
@@ -49,7 +67,7 @@ object CsvScheduleParser {
 
             val grouped = linkedMapOf<GroupKey, MutableList<Triple<String, String, String>>>()
 
-            for (line in lines.drop(1)) {
+            for (line in dataLines.drop(1)) {
                 val cols = splitCsvLine(line, delimiter)
                 if (cols.size < 4) continue
 
@@ -100,28 +118,42 @@ object CsvScheduleParser {
                 }
             }
 
-            ImportSummary(jumlahSesi = grouped.size, jumlahDetail = totalDetail)
+            ImportSummary(jumlahSesi = grouped.size, jumlahDetail = totalDetail, infoText = infoText)
         }
     }
 
-    suspend fun seedFromAssetsIfEmpty(context: Context, dao: JampelDao) {
-        withContext(Dispatchers.IO) {
+    suspend fun seedFromAssetsIfEmpty(context: Context, dao: JampelDao): String? {
+        return withContext(Dispatchers.IO) {
             if (dao.countJampel() == 0) {
                 context.assets.open("template_jadwal.csv").use { stream ->
-                    importFromInputStream(stream, dao, replaceExisting = false)
+                    importFromInputStream(stream, dao, replaceExisting = false).getOrNull()?.infoText
                 }
+            } else {
+                null
             }
         }
     }
 
-    suspend fun exportTemplateToUri(context: Context, targetUri: Uri): Result<Unit> =
+    suspend fun exportTemplateToUri(
+        context: Context,
+        targetUri: Uri,
+        runningText: String? = null
+    ): Result<Unit> =
         withContext(Dispatchers.IO) {
             runCatching {
-                context.assets.open("template_jadwal.csv").use { input ->
-                    context.contentResolver.openOutputStream(targetUri)?.use { output ->
-                        input.copyTo(output)
-                    } ?: error("Gagal membuka file tujuan untuk menulis template.")
+                val templateLines = context.assets.open("template_jadwal.csv").bufferedReader(Charsets.UTF_8).use {
+                    it.readLines()
                 }
+                context.contentResolver.openOutputStream(targetUri)?.bufferedWriter(Charsets.UTF_8)?.use { writer ->
+                    val info = runningText?.trim()
+                    if (!info.isNullOrEmpty()) {
+                        writer.appendLine("#info,\"${info.replace("\"", "\"\"")}\"")
+                        templateLines.filterNot { it.trimStart().lowercase().startsWith("#info") }
+                            .forEach { writer.appendLine(it) }
+                    } else {
+                        templateLines.forEach { writer.appendLine(it) }
+                    }
+                } ?: error("Gagal membuka file tujuan untuk menulis template.")
                 Unit
             }
         }
