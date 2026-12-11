@@ -185,6 +185,7 @@
                             android:textSize="12sp" />
 
                         <HorizontalScrollView
+                            android:id="@+id/scrollBgThumbnails"
                             android:layout_width="match_parent"
                             android:layout_height="72dp"
                             android:layout_marginTop="6dp"

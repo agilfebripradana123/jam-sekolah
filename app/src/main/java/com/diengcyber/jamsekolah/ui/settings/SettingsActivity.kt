@@ -326,7 +326,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.layoutBgThumbnails.removeAllViews()
 
         if (customFiles.isNotEmpty()) {
-            binding.layoutBgThumbnails.visibility = View.VISIBLE
+            binding.scrollBgThumbnails.visibility = View.VISIBLE
             binding.ivPreviewBg.load(customFiles.first()) {
                 error(R.drawable.bg)
             }
@@ -377,7 +377,7 @@ class SettingsActivity : AppCompatActivity() {
                 binding.layoutBgThumbnails.addView(itemBox)
             }
         } else {
-            binding.layoutBgThumbnails.visibility = View.GONE
+            binding.scrollBgThumbnails.visibility = View.GONE
             binding.ivPreviewBg.load(R.drawable.bg)
             binding.tvBgInfo.text = "Mode Bawaan (belum ada foto custom)"
         }
