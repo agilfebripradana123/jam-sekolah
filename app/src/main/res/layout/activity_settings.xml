@@ -109,7 +109,7 @@
                     android:clickable="true"
                     android:focusableInTouchMode="true"
                     android:text="SIMPAN PROFIL"
-                    android:textColor="@color/accent_amber"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -306,7 +306,7 @@
                     android:clickable="true"
                     android:focusableInTouchMode="true"
                     android:text="UPLOAD / IMPORT JADWAL (.CSV)"
-                    android:textColor="@color/accent_amber"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -334,7 +334,7 @@
                     android:clickable="true"
                     android:focusableInTouchMode="true"
                     android:text="GANTI LAUNCHER / KELUAR BERANDA"
-                    android:textColor="@color/accent_sky"
+                    android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
