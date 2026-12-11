@@ -236,7 +236,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderUiState(state: ScheduleUiState) {
         val active = state.sesiAktif
-        binding.tvTanggal.text = state.tanggalLengkap
         binding.tvTanggalPanel.text = state.tanggalLengkap
         val jamParts = state.jamDigital.split(":")
         if (jamParts.size >= 3) {
@@ -247,6 +246,7 @@ class MainActivity : AppCompatActivity() {
             binding.tvJamDetik.text = ""
         }
         binding.tvStatusSesi.text = active?.jampel?.keterangan ?: "STANDBY"
+        binding.progressSisaWaktu.progress = state.sisaProgress
         binding.tvCountdown.text = when {
             active != null -> "Sisa: ${state.sisaWaktuFormatted}"
             state.sesiBerikutnya != null -> "Mulai dalam: ${state.sisaWaktuFormatted}"

@@ -15,7 +15,8 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
 - **Teks Sekunder:** `#94A3B8` (Slate 400)
 
 ## 3. Tipografi TV
-- **Jam Utama:** `66sp` TV / `36sp` HP, Bold dengan `fontFeatureSettings="tnum"`; `HH:mm` berwarna emas, `:ss` dan label `WIB` dipisah secara visual, tanggal lengkap Bahasa Indonesia tampil di bawah.
+- **Jam Utama:** `104sp` TV / `56sp` HP, Bold dengan `fontFeatureSettings="tnum"` dan auto-size responsif; `HH:mm` berwarna emas, `:ss` dan label `WIB` dipisah secara visual, tanggal lengkap Bahasa Indonesia tampil di bawah. Tanggal dihapus dari header.
+- Seluruh teks layar utama diperbesar responsif agar terbaca dari jarak jauh. Countdown memakai progress bar horizontal dan teks sisa waktu.
 - **Judul Sesi:** `28sp`, Bold.
 - **Nama Sekolah:** `22sp`, Bold.
 - **Tabel Jadwal:** `18sp` – `20sp` (header dan isi tabel).
@@ -33,4 +34,4 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
 - Mendukung mode Home Launcher (`HOME` + `DEFAULT`) serta dual input sentuhan layar (`clickable="true"`) dan navigasi D-Pad remote Bluetooth (`focusable="true"` + `isFocusableInTouchMode = true`).
 - Pop-up alert bel (`layoutBannerBel`) tampil fullscreen/topmost (`elevation="24dp"`, `translationZ="24dp"`, `bringToFront()`) dengan backdrop `#CC020617`, border `#FACC15` `4dp`, dan animasi masuk `250ms`.
 - Penyatuan token warna di `res/values/colors.xml` (`bg_overlay_base`, `surface_card`, `surface_card_elevated`, `border_subtle`, `accent_primary`, `accent_secondary`, `text_primary`, `text_secondary`, `btn_primary`, `btn_danger`) dengan `cornerRadius="16dp"` seragam pada `bg_tv_card.xml`.
-- Panel kiri hanya menampilkan status singkat (`STANDBY` / nama sesi) & countdown, sedangkan status lengkap (`KBM HARI INI TELAH SELESAI`, dll.) hanya tampil di panel kanan; footer memakai kapsul `INFO`.
+- Panel kiri hanya menampilkan status singkat (`STANDBY` / nama sesi) & countdown, dengan blok `SESI BERIKUTNYA` menempel di bagian bawah kartu, sedangkan status lengkap (`KBM HARI INI TELAH SELESAI`, dll.) hanya tampil di panel kanan; footer memakai kapsul `INFO`.

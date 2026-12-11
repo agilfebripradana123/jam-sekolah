@@ -85,15 +85,6 @@
                     android:textSize="14sp" />
             </LinearLayout>
 
-            <TextView
-                android:id="@+id/tvTanggal"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="16dp"
-                android:textColor="@color/accent_amber"
-                android:textSize="@dimen/text_tabel"
-                android:textStyle="bold" />
-
             <Button
                 android:id="@+id/btnTestJam"
                 android:layout_width="wrap_content"
@@ -171,9 +162,9 @@
                 android:padding="@dimen/card_padding">
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
+                    android:gravity="center"
                     android:orientation="horizontal">
 
                     <TextView
@@ -181,15 +172,20 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFeatureSettings="tnum"
+                        android:maxLines="1"
                         android:text="00:00"
                         android:textColor="@color/accent_primary"
                         android:textSize="@dimen/text_jam_utama"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        app:autoSizeMaxTextSize="@dimen/text_jam_max"
+                        app:autoSizeMinTextSize="@dimen/text_jam_min"
+                        app:autoSizeStepGranularity="2sp"
+                        app:autoSizeTextType="uniform" />
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
+                        android:layout_marginStart="8dp"
                         android:orientation="vertical">
 
                         <TextView
@@ -197,6 +193,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFeatureSettings="tnum"
+                            android:maxLines="1"
                             android:text=":00"
                             android:textColor="@color/text_primary"
                             android:textSize="@dimen/text_jam_detik"
@@ -206,6 +203,7 @@
                             android:id="@+id/tvZonaWaktu"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:maxLines="1"
                             android:text="WIB"
                             android:textColor="@color/accent_secondary"
                             android:textSize="@dimen/text_jam_wib"
@@ -244,23 +242,40 @@
                     android:gravity="center"
                     android:text="MEMUAT JADWAL..."
                     android:textColor="@color/accent_emerald"
+                    android:textSize="@dimen/text_sesi_judul"
                     android:textStyle="bold" />
+
+                <ProgressBar
+                    android:id="@+id/progressSisaWaktu"
+                    style="@android:style/Widget.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="12dp"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    android:progress="0"
+                    android:progressTint="@color/accent_sky"
+                    android:secondaryProgressTint="@color/surface_card_elevated" />
 
                 <TextView
                     android:id="@+id/tvCountdown"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
+                    android:layout_marginTop="6dp"
                     android:fontFeatureSettings="tnum"
-                    android:text="00:00"
+                    android:text="Sisa: 00:00"
                     android:textColor="@color/accent_sky"
-                    android:textSize="@dimen/text_sesi_judul"
+                    android:textSize="@dimen/text_countdown"
                     android:textStyle="bold" />
+
+                <Space
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
-                    android:layout_marginVertical="18dp"
+                    android:layout_marginBottom="12dp"
                     android:background="@color/card_border" />
 
                 <TextView
@@ -269,7 +284,7 @@
                     android:layout_height="wrap_content"
                     android:text="SESI BERIKUTNYA"
                     android:textColor="@color/text_secondary"
-                    android:textSize="14sp"
+                    android:textSize="@dimen/text_countdown"
                     android:textStyle="bold" />
 
                 <TextView
@@ -318,7 +333,7 @@
                         android:layout_weight="25"
                         android:text="KELAS"
                         android:textColor="@color/accent_amber"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_tabel"
                         android:textStyle="bold" />
 
                     <TextView
@@ -328,7 +343,7 @@
                         android:paddingHorizontal="8dp"
                         android:text="MATA PELAJARAN"
                         android:textColor="@color/accent_amber"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_tabel"
                         android:textStyle="bold" />
 
                     <TextView
@@ -337,7 +352,7 @@
                         android:layout_weight="30"
                         android:text="GURU PENGAJAR"
                         android:textColor="@color/accent_amber"
-                        android:textSize="16sp"
+                        android:textSize="@dimen/text_tabel"
                         android:textStyle="bold" />
                 </LinearLayout>
 
@@ -412,7 +427,7 @@
                 android:paddingVertical="5dp"
                 android:text="INFO"
                 android:textColor="@color/bg_overlay_base"
-                android:textSize="13sp"
+                android:textSize="15sp"
                 android:textStyle="bold" />
 
             <TextView

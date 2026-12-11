@@ -1,20 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="screen_margin">12dp</dimen>
-    <dimen name="text_jam_utama">36sp</dimen>
-    <dimen name="text_jam_detik">18sp</dimen>
-    <dimen name="text_jam_wib">12sp</dimen>
-    <dimen name="text_sesi_judul">16sp</dimen>
-    <dimen name="text_sekolah_nama">15sp</dimen>
-    <dimen name="text_sekolah_alamat">11sp</dimen>
-    <dimen name="text_tanggal">13sp</dimen>
-    <dimen name="text_countdown">14sp</dimen>
-    <dimen name="text_tabel">12sp</dimen>
-    <dimen name="text_running">13sp</dimen>
+    <dimen name="text_jam_utama">56sp</dimen>
+    <dimen name="text_jam_min">36sp</dimen>
+    <dimen name="text_jam_max">64sp</dimen>
+    <dimen name="text_jam_detik">26sp</dimen>
+    <dimen name="text_jam_wib">15sp</dimen>
+    <dimen name="text_sesi_judul">18sp</dimen>
+    <dimen name="text_sekolah_nama">17sp</dimen>
+    <dimen name="text_sekolah_alamat">13sp</dimen>
+    <dimen name="text_tanggal">15sp</dimen>
+    <dimen name="text_countdown">15sp</dimen>
+    <dimen name="text_tabel">14sp</dimen>
+    <dimen name="text_running">15sp</dimen>
     <dimen name="logo_size">36dp</dimen>
     <dimen name="card_padding">10dp</dimen>
     <dimen name="button_height">36dp</dimen>
-    <dimen name="text_button">11sp</dimen>
+    <dimen name="text_button">12sp</dimen>
     <dimen name="text_banner_label">20sp</dimen>
     <dimen name="text_banner_sesi">32sp</dimen>
     <dimen name="text_banner_jam">22sp</dimen>

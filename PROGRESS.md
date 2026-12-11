@@ -72,3 +72,5 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Pop-up alert bel (`layoutBannerBel`) diperbesar fullscreen/topmost (`elevation="24dp"`, `translationZ="24dp"`, `bringToFront()`, animasi scale/fade `250ms`, border `#FACC15` `4dp`).
 - Penyatuan sistem warna terpusat di `res/values/colors.xml`, `bg_tv_card.xml` (`16dp`), `selector_tv_button.xml`, penghapusan duplikasi status KBM di panel kiri (`STANDBY` / countdown), serta ticker footer `INFO` dengan `bg_info_pill.xml`.
 - Jam digital disempurnakan: `HH:mm` dan `:ss` terpisah, angka tabular `tnum`, label `WIB`, serta tanggal lengkap Bahasa Indonesia di bawah blok jam.
+- Tata letak layar utama disempurnakan: tanggal header dihapus, ukuran jam digital diperbesar responsif (`56sp` HP / `104sp` TV dengan `autoSize`), dan kartu `SESI BERIKUTNYA` didorong ke bagian bawah panel kiri.
+- Countdown panel kiri memakai progress bar sisa waktu; tipografi layar utama diperbesar agar lebih terbaca.

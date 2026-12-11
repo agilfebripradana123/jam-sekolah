@@ -23,6 +23,7 @@ data class ScheduleUiState(
     val sesiAktif: JampelWithDetails? = null,
     val sesiBerikutnya: JampelEntity? = null,
     val sisaWaktuFormatted: String = "00:00",
+    val sisaProgress: Int = 0,
     val statusKeterangan: String = "MEMUAT JADWAL...",
     val bannerBelAktif: JampelEntity? = null
 )
@@ -126,17 +127,30 @@ class ScheduleEngine(
         }
 
         val sisaWaktuFormatted: String
+        val sisaProgress: Int
         val statusKeterangan: String
 
         if (sesiAktif != null) {
+            val startSec = TimeHelper.parseTimeToSeconds(sesiAktif.jampel.jamMulai) ?: currentSec
             val endSec = TimeHelper.parseTimeToSeconds(sesiAktif.jampel.jamSelesai) ?: currentSec
-            sisaWaktuFormatted = TimeHelper.formatCountdown(endSec - currentSec)
+            val total = (endSec - startSec).coerceAtLeast(1)
+            val remaining = (endSec - currentSec).coerceAtLeast(0)
+            sisaProgress = ((remaining * 100) / total).coerceIn(0, 100)
+            sisaWaktuFormatted = TimeHelper.formatCountdown(remaining)
             statusKeterangan = "SEDANG BERLANGSUNG: ${sesiAktif.jampel.keterangan.uppercase(Locale.ROOT)}"
         } else if (sesiBerikutnya != null) {
             val nextStartSec = TimeHelper.parseTimeToSeconds(sesiBerikutnya.jamMulai) ?: currentSec
-            sisaWaktuFormatted = TimeHelper.formatCountdown(nextStartSec - currentSec)
+            val prevEndSec = todaySchedules
+                .mapNotNull { TimeHelper.parseTimeToSeconds(it.jampel.jamSelesai) }
+                .filter { it <= currentSec }
+                .maxOrNull() ?: (nextStartSec - 3600)
+            val total = (nextStartSec - prevEndSec).coerceAtLeast(1)
+            val remaining = (nextStartSec - currentSec).coerceAtLeast(0)
+            sisaProgress = ((remaining * 100) / total).coerceIn(0, 100)
+            sisaWaktuFormatted = TimeHelper.formatCountdown(remaining)
             statusKeterangan = "MENUNGGU ${sesiBerikutnya.keterangan.uppercase(Locale.ROOT)}"
         } else {
+            sisaProgress = 0
             sisaWaktuFormatted = "00:00"
             statusKeterangan = if (todaySchedules.isEmpty()) {
                 "TIDAK ADA JADWAL HARI INI"
@@ -152,6 +166,7 @@ class ScheduleEngine(
             sesiAktif = sesiAktif,
             sesiBerikutnya = sesiBerikutnya,
             sisaWaktuFormatted = sisaWaktuFormatted,
+            sisaProgress = sisaProgress,
             statusKeterangan = statusKeterangan,
             bannerBelAktif = activeBannerEntity
         )
