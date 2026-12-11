@@ -47,6 +47,8 @@ class MainActivity : AppCompatActivity() {
     private val jadwalAdapter = JadwalDetailAdapter()
     private var autoScrollJob: Job? = null
     private var testBannerJob: Job? = null
+    private var backgroundJob: Job? = null
+    private var currentBgIndex = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -132,9 +134,15 @@ class MainActivity : AppCompatActivity() {
         binding.btnPengaturan.requestFocus()
     }
 
+    override fun onPause() {
+        backgroundJob?.cancel()
+        super.onPause()
+    }
+
     override fun onDestroy() {
         autoScrollJob?.cancel()
         testBannerJob?.cancel()
+        backgroundJob?.cancel()
         scheduleEngine.stop()
         super.onDestroy()
     }
@@ -228,13 +236,42 @@ class MainActivity : AppCompatActivity() {
             binding.ivLogoSekolah.load(R.drawable.logo)
         }
 
-        val bgPath = settingsManager.backgroundUri
-        if (!bgPath.isNullOrBlank() && File(bgPath).exists()) {
-            binding.ivBackground.load(File(bgPath)) {
-                error(R.drawable.bg)
-            }
+        startBackgroundSlideshow()
+    }
+
+    private fun startBackgroundSlideshow() {
+        backgroundJob?.cancel()
+        val customFiles = settingsManager.backgroundUris.map { File(it) }.filter { it.exists() }
+        val sources: List<Any> = if (customFiles.isNotEmpty()) {
+            customFiles.take(SettingsManager.MAX_BACKGROUND_IMAGES)
         } else {
-            binding.ivBackground.load(R.drawable.bg)
+            listOf("bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg6", "bg7", "bg8", "bg9")
+                .mapNotNull { name ->
+                    resources.getIdentifier(name, "drawable", packageName).takeIf { it != 0 }
+                }
+                .ifEmpty { listOf(R.drawable.bg) }
+                .take(SettingsManager.MAX_BACKGROUND_IMAGES)
+        }
+
+        currentBgIndex = currentBgIndex % sources.size
+        binding.ivBackground.load(sources[currentBgIndex]) {
+            error(R.drawable.bg)
+        }
+
+        if (sources.size <= 1) return
+
+        val intervalMs = settingsManager.backgroundIntervalSeconds * 1000L
+        backgroundJob = lifecycleScope.launch {
+            while (isActive) {
+                delay(intervalMs)
+                currentBgIndex = (currentBgIndex + 1) % sources.size
+                val previousDrawable = binding.ivBackground.drawable
+                binding.ivBackground.load(sources[currentBgIndex]) {
+                    crossfade(800)
+                    if (previousDrawable != null) placeholder(previousDrawable)
+                    error(R.drawable.bg)
+                }
+            }
         }
     }
 

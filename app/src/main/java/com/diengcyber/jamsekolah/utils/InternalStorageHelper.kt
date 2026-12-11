@@ -18,8 +18,8 @@ object InternalStorageHelper {
             val targetDir = File(context.filesDir, subFolder)
             if (!targetDir.exists()) targetDir.mkdirs()
 
-            // Hapus file lama di folder yang sama untuk background/logo agar hemat memori TV
-            if (subFolder == "backgrounds" || subFolder == "logos") {
+            // Hapus file lama di folder logo agar tidak menumpuk
+            if (subFolder == "logos") {
                 targetDir.listFiles()?.forEach { it.delete() }
             }
 
@@ -46,6 +46,17 @@ object InternalStorageHelper {
             if (file.exists()) file.delete()
         } catch (_: Exception) {
             // Abaikan kegagalan hapus file
+        }
+    }
+
+    fun clearFolder(context: Context, subFolder: String) {
+        try {
+            val targetDir = File(context.filesDir, subFolder)
+            if (targetDir.exists()) {
+                targetDir.listFiles()?.forEach { it.delete() }
+            }
+        } catch (_: Exception) {
+            // Abaikan kegagalan hapus folder
         }
     }
 

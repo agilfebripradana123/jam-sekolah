@@ -76,3 +76,4 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Countdown panel kiri memakai progress bar sisa waktu; tipografi layar utama diperbesar agar lebih terbaca.
 - Parser & template CSV mendukung baris opsional `#info,"..."` untuk memperbarui berita ticker `INFO` saat import/export tanpa mengubah kolom inti jadwal, serta posisi blok jam/tanggal/sisa dan `SESI BERIKUTNYA` diseimbangkan di panel kiri.
 - Footer layar utama hanya menampilkan *running text* tanpa kapsul label `INFO`, dan form input *running text* di Pengaturan dihapus karena dikelola melalui baris `#info` pada CSV.
+- Slideshow background otomatis mendukung hingga 10 gambar (default `bg`–`bg9` atau multi-pilih custom internal storage) dengan transisi fade (`800ms`) dan pengaturan durasi ganti (`5`–`120` detik).

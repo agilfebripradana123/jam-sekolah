@@ -42,20 +42,45 @@ class SettingsActivity : AppCompatActivity() {
     private var pendingAudioTarget: JampelEntity? = null
 
     private val pickBackgroundLauncher =
-        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri ?: return@registerForActivityResult
+        registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+            if (uris.isEmpty()) return@registerForActivityResult
             lifecycleScope.launch(Dispatchers.IO) {
-                val path = InternalStorageHelper.copyUriToInternalStorage(
-                    this@SettingsActivity,
-                    uri,
-                    "backgrounds",
-                    "bg"
-                )
-                withContext(Dispatchers.Main) {
+                val currentList = settingsManager.backgroundUris.filter { File(it).exists() }.toMutableList()
+                val remaining = SettingsManager.MAX_BACKGROUND_IMAGES - currentList.size
+                if (remaining <= 0) {
+                    withContext(Dispatchers.Main) {
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            "Maksimal ${SettingsManager.MAX_BACKGROUND_IMAGES} gambar background. Reset dulu jika ingin ganti.",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+                    return@launch
+                }
+
+                var added = 0
+                for (uri in uris.take(remaining)) {
+                    val path = InternalStorageHelper.copyUriToInternalStorage(
+                        this@SettingsActivity,
+                        uri,
+                        "backgrounds",
+                        "bg"
+                    )
                     if (path != null) {
-                        settingsManager.backgroundUri = path
+                        currentList.add(path)
+                        added++
+                    }
+                }
+
+                withContext(Dispatchers.Main) {
+                    if (added > 0) {
+                        settingsManager.backgroundUris = currentList
                         refreshBackgroundPreview()
-                        Toast.makeText(this@SettingsActivity, "Background berhasil diperbarui", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(
+                            this@SettingsActivity,
+                            "$added gambar ditambahkan (Total: ${currentList.size}/${SettingsManager.MAX_BACKGROUND_IMAGES})",
+                            Toast.LENGTH_SHORT
+                        ).show()
                     } else {
                         Toast.makeText(this@SettingsActivity, "Gagal menyalin gambar background", Toast.LENGTH_SHORT).show()
                     }
@@ -197,13 +222,14 @@ class SettingsActivity : AppCompatActivity() {
         refreshBackgroundPreview()
         refreshLogoPreview()
         updateOpacityText()
+        updateIntervalText()
 
         binding.btnPilihBackground.setOnClickListener {
             pickBackgroundLauncher.launch(arrayOf("image/*"))
         }
         binding.btnResetBackground.setOnClickListener {
-            InternalStorageHelper.deleteFileIfExists(settingsManager.backgroundUri)
-            settingsManager.backgroundUri = null
+            InternalStorageHelper.clearFolder(this, "backgrounds")
+            settingsManager.backgroundUris = emptyList()
             refreshBackgroundPreview()
             Toast.makeText(this, "Background dikembalikan ke default", Toast.LENGTH_SHORT).show()
         }
@@ -214,6 +240,14 @@ class SettingsActivity : AppCompatActivity() {
         binding.btnOpacityTambah.setOnClickListener {
             settingsManager.overlayOpacity = (settingsManager.overlayOpacity + 5).coerceIn(20, 95)
             updateOpacityText()
+        }
+        binding.btnIntervalKurang.setOnClickListener {
+            settingsManager.backgroundIntervalSeconds = (settingsManager.backgroundIntervalSeconds - 5).coerceIn(5, 120)
+            updateIntervalText()
+        }
+        binding.btnIntervalTambah.setOnClickListener {
+            settingsManager.backgroundIntervalSeconds = (settingsManager.backgroundIntervalSeconds + 5).coerceIn(5, 120)
+            updateIntervalText()
         }
         binding.btnPilihLogo.setOnClickListener {
             pickLogoLauncher.launch(arrayOf("image/*"))
@@ -293,13 +327,18 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun refreshBackgroundPreview() {
-        val bgPath = settingsManager.backgroundUri
-        if (!bgPath.isNullOrBlank() && File(bgPath).exists()) {
-            binding.ivPreviewBg.load(File(bgPath)) {
+        val customFiles = settingsManager.backgroundUris.map { File(it) }.filter { it.exists() }
+        if (customFiles.isNotEmpty()) {
+            binding.ivPreviewBg.load(customFiles.first()) {
                 error(R.drawable.bg)
             }
+            binding.tvBgInfo.text = "Custom: ${customFiles.size} / ${SettingsManager.MAX_BACKGROUND_IMAGES} gambar"
         } else {
+            val defaultCount = listOf("bg", "bg1", "bg2", "bg3", "bg4", "bg5", "bg6", "bg7", "bg8", "bg9")
+                .count { resources.getIdentifier(it, "drawable", packageName) != 0 }
+                .coerceAtLeast(1)
             binding.ivPreviewBg.load(R.drawable.bg)
+            binding.tvBgInfo.text = "Default: $defaultCount gambar"
         }
     }
 
@@ -316,6 +355,10 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun updateOpacityText() {
         binding.tvOpacityValue.text = "${settingsManager.overlayOpacity}%"
+    }
+
+    private fun updateIntervalText() {
+        binding.tvIntervalValue.text = "${settingsManager.backgroundIntervalSeconds} dtk"
     }
 
     private fun Int.dpToPx(): Int = (this * resources.displayMetrics.density).toInt()
