@@ -99,22 +99,6 @@
                     android:textColorHint="@color/text_secondary"
                     android:textSize="15sp" />
 
-                <EditText
-                    android:id="@+id/etRunningText"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/selector_tv_button"
-                    android:focusable="true"
-                    android:clickable="true"
-                    android:focusableInTouchMode="true"
-                    android:hint="Teks Pengumuman (Running Text)"
-                    android:maxLines="2"
-                    android:padding="10dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary"
-                    android:textSize="15sp" />
-
                 <Button
                     android:id="@+id/btnSimpanProfil"
                     android:layout_width="match_parent"
@@ -124,7 +108,7 @@
                     android:focusable="true"
                     android:clickable="true"
                     android:focusableInTouchMode="true"
-                    android:text="SIMPAN PROFIL &amp; TEKS"
+                    android:text="SIMPAN PROFIL"
                     android:textColor="@color/accent_amber"
                     android:textSize="14sp"
                     android:textStyle="bold" />

@@ -97,7 +97,6 @@ class SettingsActivity : AppCompatActivity() {
                 result.onSuccess { summary ->
                     if (!summary.infoText.isNullOrBlank()) {
                         settingsManager.runningText = summary.infoText
-                        binding.etRunningText.setText(summary.infoText)
                     }
                     val infoMsg = if (!summary.infoText.isNullOrBlank()) " + berita INFO" else ""
                     Toast.makeText(
@@ -186,13 +185,11 @@ class SettingsActivity : AppCompatActivity() {
     private fun setupProfilSection() {
         binding.etNamaSekolah.setText(settingsManager.namaSekolah)
         binding.etAlamatSekolah.setText(settingsManager.alamatSekolah)
-        binding.etRunningText.setText(settingsManager.runningText)
 
         binding.btnSimpanProfil.setOnClickListener {
             settingsManager.namaSekolah = binding.etNamaSekolah.text.toString().trim()
             settingsManager.alamatSekolah = binding.etAlamatSekolah.text.toString().trim()
-            settingsManager.runningText = binding.etRunningText.text.toString().trim()
-            Toast.makeText(this, "Profil & running text disimpan", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "Profil sekolah disimpan", Toast.LENGTH_SHORT).show()
         }
     }
 

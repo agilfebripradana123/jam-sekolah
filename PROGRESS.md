@@ -75,3 +75,4 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Tata letak layar utama disempurnakan: tanggal header dihapus, ukuran jam digital diperbesar responsif (`56sp` HP / `104sp` TV dengan `autoSize`), dan kartu `SESI BERIKUTNYA` didorong ke bagian bawah panel kiri.
 - Countdown panel kiri memakai progress bar sisa waktu; tipografi layar utama diperbesar agar lebih terbaca.
 - Parser & template CSV mendukung baris opsional `#info,"..."` untuk memperbarui berita ticker `INFO` saat import/export tanpa mengubah kolom inti jadwal, serta posisi blok jam/tanggal/sisa dan `SESI BERIKUTNYA` diseimbangkan di panel kiri.
+- Footer layar utama hanya menampilkan *running text* tanpa kapsul label `INFO`, dan form input *running text* di Pengaturan dihapus karena dikelola melalui baris `#info` pada CSV.
