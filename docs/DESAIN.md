@@ -15,7 +15,7 @@ Dirancang agar background kustom tetap estetik namun teks tetap tajam dibaca dar
 - **Teks Sekunder:** `#94A3B8` (Slate 400)
 
 ## 3. Tipografi TV
-- **Jam Utama:** `104sp` TV / `56sp` HP, Bold dengan `fontFeatureSettings="tnum"` dan auto-size responsif; `HH:mm` berwarna emas, `:ss` dan label `WIB` dipisah secara visual, tanggal lengkap Bahasa Indonesia tampil di bawah. Tanggal dihapus dari header.
+- **Jam Utama:** `124sp` TV / `68sp` HP, Bold dengan `fontFeatureSettings="tnum"` dan auto-size responsif; `HH:mm` berwarna emas, `:ss` dan label `WIB` dipisah secara visual, tanggal lengkap Bahasa Indonesia tampil di bawah dengan teks putih tebal. Tanggal dihapus dari header.
 - Seluruh teks layar utama diperbesar responsif agar terbaca dari jarak jauh. Countdown memakai progress bar horizontal dan teks sisa waktu.
 - **Judul Sesi:** `28sp`, Bold.
 - **Nama Sekolah:** `22sp`, Bold.

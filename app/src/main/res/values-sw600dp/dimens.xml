@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <dimen name="screen_margin">28dp</dimen>
-    <dimen name="text_jam_utama">104sp</dimen>
-    <dimen name="text_jam_min">64sp</dimen>
-    <dimen name="text_jam_max">116sp</dimen>
-    <dimen name="text_jam_detik">44sp</dimen>
-    <dimen name="text_jam_wib">22sp</dimen>
+    <dimen name="text_jam_utama">124sp</dimen>
+    <dimen name="text_jam_min">72sp</dimen>
+    <dimen name="text_jam_max">136sp</dimen>
+    <dimen name="text_jam_detik">48sp</dimen>
+    <dimen name="text_jam_wib">24sp</dimen>
     <dimen name="text_sesi_judul">28sp</dimen>
     <dimen name="text_sekolah_nama">24sp</dimen>
     <dimen name="text_sekolah_alamat">16sp</dimen>
