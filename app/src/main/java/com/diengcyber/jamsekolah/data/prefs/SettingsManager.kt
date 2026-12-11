@@ -43,7 +43,7 @@ class SettingsManager(context: Context) {
         private const val DEFAULT_NAMA_SEKOLAH = "SMK NEGERI 1 WONOSOBO"
         private const val DEFAULT_ALAMAT_SEKOLAH = "Jl. Raya Kalikajar, Wonosobo, Jawa Tengah"
         private const val DEFAULT_RUNNING_TEXT =
-            "Selamat datang di Sekolah | Harap menjaga ketertiban dan kebersihan selama Kegiatan Belajar Mengajar berlangsung."
+            "Berita Sekolah: Tim kebersihan meraih penghargaan lingkungan tingkat kabupaten | Siswa kelas XII sukses menggelar pameran karya teknologi dan seni | Perpustakaan sekolah membuka layanan baca hingga pukul 16.00 | Harap menjaga ketertiban, kebersihan, dan semangat belajar selama Kegiatan Belajar Mengajar berlangsung."
         private const val DEFAULT_OVERLAY_OPACITY = 60
     }
 }
