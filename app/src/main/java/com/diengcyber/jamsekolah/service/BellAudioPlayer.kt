@@ -1,9 +1,11 @@
 package com.diengcyber.jamsekolah.service
 
+import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import com.diengcyber.jamsekolah.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -13,7 +15,7 @@ import java.io.File
 import kotlin.math.PI
 import kotlin.math.sin
 
-class BellAudioPlayer {
+class BellAudioPlayer(private val context: Context) {
     private var mediaPlayer: MediaPlayer? = null
     private var defaultBellJob: Job? = null
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -79,6 +81,43 @@ class BellAudioPlayer {
     }
 
     private fun playDefaultChime(onComplete: (() -> Unit)?) {
+        try {
+            val afd = context.resources.openRawResourceFd(R.raw.bell)
+            if (afd != null) {
+                val player = MediaPlayer().apply {
+                    setAudioAttributes(
+                        AudioAttributes.Builder()
+                            .setUsage(AudioAttributes.USAGE_ALARM)
+                            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                            .build()
+                    )
+                    setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                    afd.close()
+                    setOnCompletionListener {
+                        it.release()
+                        if (mediaPlayer === it) mediaPlayer = null
+                        onComplete?.invoke()
+                    }
+                    setOnErrorListener { mp, _, _ ->
+                        mp.release()
+                        if (mediaPlayer === mp) mediaPlayer = null
+                        playFallbackTone(onComplete)
+                        true
+                    }
+                    prepare()
+                    start()
+                }
+                mediaPlayer = player
+                return
+            }
+        } catch (_: Exception) {
+            mediaPlayer?.release()
+            mediaPlayer = null
+        }
+        playFallbackTone(onComplete)
+    }
+
+    private fun playFallbackTone(onComplete: (() -> Unit)?) {
         defaultBellJob = scope.launch {
             try {
                 // Nada bel sekolah 2-tone (Ding-Dong) jernih via AudioTrack

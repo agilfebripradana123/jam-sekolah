@@ -79,3 +79,4 @@ Catatan teknis: `BellAudioPlayer` memakai file audio internal bila valid, lalu f
 - Slideshow background otomatis mendukung hingga 10 gambar (default `bg`–`bg9` atau multi-pilih custom internal storage) dengan transisi fade (`800ms`) dan pengaturan durasi ganti (`5`–`120` detik).
 - Pop-up alert bel diperbesar tanpa tombol tutup, ditambah pemicu bel & pop-up otomatis untuk waktu pulang saat sesi terakhir selesai.
 - Manajemen gambar background ditingkatkan: thumbnail strip di Pengaturan dengan hapus per gambar, kompresi otomatis maks `1920x1080` JPEG 85% saat upload, serta optimasi aset bawaan (`bg`–`bg5` & `logo.png`) ke `res/drawable-nodpi/`.
+- Audio bel default sekarang memutar `res/raw/bell.mpeg` melalui `BellAudioPlayer` (dengan fallback nada dua-tone `AudioTrack`).

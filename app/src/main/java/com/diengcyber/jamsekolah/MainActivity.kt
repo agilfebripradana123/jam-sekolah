@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private lateinit var settingsManager: SettingsManager
     private lateinit var scheduleEngine: ScheduleEngine
-    private val bellAudioPlayer = BellAudioPlayer()
+    private lateinit var bellAudioPlayer: BellAudioPlayer
     private val jadwalAdapter = JadwalDetailAdapter()
     private var autoScrollJob: Job? = null
     private var testBannerJob: Job? = null
@@ -59,6 +59,7 @@ class MainActivity : AppCompatActivity() {
         enableImmersiveFullscreen()
 
         settingsManager = SettingsManager(this)
+        bellAudioPlayer = BellAudioPlayer(this)
         val dao = AppDatabase.getInstance(this).jampelDao()
         scheduleEngine = ScheduleEngine(dao, bellAudioPlayer)
 

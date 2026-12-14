@@ -40,7 +40,7 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySettingsBinding
     private lateinit var settingsManager: SettingsManager
     private lateinit var jampelDao: JampelDao
-    private val bellAudioPlayer = BellAudioPlayer()
+    private lateinit var bellAudioPlayer: BellAudioPlayer
 
     private lateinit var sesiAdapter: SesiBelAdapter
     private var selectedHari = "Senin"
@@ -183,6 +183,7 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         settingsManager = SettingsManager(this)
+        bellAudioPlayer = BellAudioPlayer(this)
         jampelDao = AppDatabase.getInstance(this).jampelDao()
 
         setupProfilSection()
