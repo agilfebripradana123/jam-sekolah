@@ -5,6 +5,7 @@ import android.media.AudioAttributes
 import android.media.AudioFormat
 import android.media.AudioTrack
 import android.media.MediaPlayer
+import android.util.Log
 import com.diengcyber.jamsekolah.R
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,8 +31,8 @@ class BellAudioPlayer(private val context: Context) {
                     val player = MediaPlayer().apply {
                         setAudioAttributes(
                             AudioAttributes.Builder()
-                                .setUsage(AudioAttributes.USAGE_ALARM)
-                                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                                .setUsage(AudioAttributes.USAGE_MEDIA)
+                                .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                                 .build()
                         )
                         setDataSource(file.absolutePath)
@@ -110,7 +111,8 @@ class BellAudioPlayer(private val context: Context) {
                 mediaPlayer = player
                 return
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e("BellAudioPlayer", "Gagal memutar R.raw.bell", e)
             mediaPlayer?.release()
             mediaPlayer = null
         }
