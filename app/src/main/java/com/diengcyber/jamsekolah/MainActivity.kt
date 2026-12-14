@@ -46,7 +46,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var bellAudioPlayer: BellAudioPlayer
     private val jadwalAdapter = JadwalDetailAdapter()
     private var autoScrollJob: Job? = null
-    private var testBannerJob: Job? = null
     private var backgroundJob: Job? = null
     private var currentBgIndex = 0
 
@@ -68,36 +67,8 @@ class MainActivity : AppCompatActivity() {
             adapter = jadwalAdapter
         }
 
-        val dismissBanner = {
-            testBannerJob?.cancel()
+        binding.layoutBannerBel.setOnClickListener {
             binding.layoutBannerBel.visibility = View.GONE
-        }
-        binding.layoutBannerBel.setOnClickListener { dismissBanner() }
-
-        binding.btnTestJam.setOnClickListener {
-            showTestJamDialog()
-        }
-
-        binding.btnTestBel.setOnClickListener {
-            bellAudioPlayer.testBell(null)
-            testBannerJob?.cancel()
-            testBannerJob = lifecycleScope.launch {
-                binding.layoutBannerBel.visibility = View.VISIBLE
-                binding.layoutBannerBel.bringToFront()
-                binding.layoutBannerBel.alpha = 0f
-                binding.layoutBannerBel.scaleX = 0.94f
-                binding.layoutBannerBel.scaleY = 0.94f
-                binding.layoutBannerBel.animate()
-                    .alpha(1f)
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(250L)
-                    .start()
-                binding.tvBannerSesi.text = "TES POP-UP & BEL"
-                binding.tvBannerJam.text = "Simulasi Notifikasi Bel"
-                delay(10_000L)
-                binding.layoutBannerBel.visibility = View.GONE
-            }
         }
 
         binding.btnPengaturan.setOnClickListener {
@@ -140,7 +111,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         autoScrollJob?.cancel()
-        testBannerJob?.cancel()
         backgroundJob?.cancel()
         scheduleEngine.stop()
         super.onDestroy()
@@ -153,70 +123,6 @@ class MainActivity : AppCompatActivity() {
             systemBarsBehavior =
                 WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
         }
-    }
-
-    private fun showTestJamDialog() {
-        val container = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(32, 8, 32, 0)
-        }
-        val hari = Spinner(this).apply {
-            adapter = ArrayAdapter(
-                this@MainActivity,
-                android.R.layout.simple_spinner_dropdown_item,
-                listOf("Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu")
-            )
-            isFocusable = true
-        }
-        val jam = EditText(this).apply {
-            hint = "Jam (HH)"
-            inputType = 2
-            isFocusable = true
-        }
-        val menit = EditText(this).apply {
-            hint = "Menit (mm)"
-            inputType = 2
-            isFocusable = true
-        }
-        container.addView(hari)
-        container.addView(jam)
-        container.addView(menit)
-        val dialog = AlertDialog.Builder(this)
-            .setTitle("SIMULASI JAM TESTING")
-            .setView(container)
-            .setPositiveButton("TERAPKAN", null)
-            .setNeutralButton("RESET REAL-TIME") { _, _ ->
-                scheduleEngine.setTestTimeOffset(0L)
-                binding.tvModeTestJam.visibility = View.GONE
-            }
-            .setNegativeButton("BATAL", null)
-            .create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val hour = jam.text.toString().toIntOrNull()
-                val minute = menit.text.toString().toIntOrNull()
-                if (hour !in 0..23 || minute !in 0..59) {
-                    jam.error = "Isi HH 00-23 dan mm 00-59"
-                    return@setOnClickListener
-                }
-                val now = Calendar.getInstance()
-                val days = listOf(
-                    Calendar.MONDAY, Calendar.TUESDAY, Calendar.WEDNESDAY,
-                    Calendar.THURSDAY, Calendar.FRIDAY, Calendar.SATURDAY, Calendar.SUNDAY
-                )
-                val simulated = now.clone() as Calendar
-                simulated.set(Calendar.DAY_OF_WEEK, days[hari.selectedItemPosition])
-                simulated.set(Calendar.HOUR_OF_DAY, hour!!)
-                simulated.set(Calendar.MINUTE, minute!!)
-                simulated.set(Calendar.SECOND, 0)
-                simulated.set(Calendar.MILLISECOND, 0)
-                scheduleEngine.setTestTimeOffset(simulated.timeInMillis - now.timeInMillis)
-                binding.tvModeTestJam.visibility = View.VISIBLE
-                dialog.dismiss()
-            }
-        }
-        dialog.window?.setGravity(Gravity.CENTER)
-        dialog.show()
     }
 
     private fun loadSettings() {
