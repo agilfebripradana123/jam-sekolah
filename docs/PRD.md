@@ -2,7 +2,7 @@
   
   ## 1. Ringkasan Produk
   **Jam Sekolah** adalah aplikasi penampil jadwal pelajaran dan bel sekolah otomatis berbasis Android Smart TV / Android TV Box. Aplikasi berjalan 100% offline dengan navigasi penuh menggunakan remote TV (D-Pad).
-  
+         
   ## 2. Fitur Utama
   
   ### A. Layar Utama (Dashboard Display)
